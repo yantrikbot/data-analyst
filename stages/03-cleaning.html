@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 3 · Data Cleaning &amp; Preparation — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 3 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 3 · the unglamorous 80% ~</div>
+    <h1>Data Cleaning &amp; <em>Preparation</em></h1>
+    <p class="lead">Real data is dirty. Missing cells, typos, duplicates, inconsistent units, weird types. This is where 70–80% of an analyst's hours actually go — and where the biggest wins hide.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li>diagnosing <span data-tip="MCAR — Missing Completely At Random. MAR — Missing At Random given other columns. MNAR — Missing Not At Random (the worst).">missingness mechanisms (MCAR / MAR / MNAR)</span></li>
+        <li>choosing the right imputation strategy</li>
+        <li>distinguishing <span data-tip="An outlier is a statistical extreme. An anomaly is a real-world wrong value. Different problems, different fixes.">outliers from anomalies</span></li>
+        <li>normalising strings and deduplicating with confidence</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>The cleanest model in the world will lie to you if it was trained on dirty data. Garbage in → garbage out is not a cliché — it's an iron law of analytics. Cleaning is where you earn the trust of the rest of the pipeline.</p>
+    <p>Master this stage and your downstream charts, statistics and models all become more accurate <i>for free</i>. There is no other skill with this leverage.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>Missing data mechanisms</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>MCAR</h5><p>Missingness is unrelated to anything. Like a coin-flip dropout. Safe to drop or mean-impute.</p></div>
+      <div class="concept"><h5>MAR</h5><p>Missingness depends on <i>other</i> observed columns. e.g. men skip the "weight" question more often. Impute conditionally.</p></div>
+      <div class="concept"><h5>MNAR</h5><p>Missingness depends on the missing value itself. e.g. high earners hide their income. Dangerous — modelling alone won't fix it.</p></div>
+      <div class="concept"><h5>Sentinel values</h5><p>Sometimes missing data hides as <code>-999</code>, <code>"N/A"</code>, or the year <code>1900</code>. Always sanity-check distributions.</p></div>
+    </div>
+
+    <h4>Imputation strategies</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Drop</h5><p>Simplest. Acceptable if &lt; 5% missing and MCAR. Document the loss.</p></div>
+      <div class="concept"><h5>Mean / median / mode</h5><p>Cheap. Median is more robust to skew. Mode for categoricals. Distorts variance — use sparingly.</p></div>
+      <div class="concept"><h5>Forward / back fill</h5><p>For time series. Carry the previous (or next) value. Implies stability.</p></div>
+      <div class="concept"><h5>Model-based</h5><p>Train a quick model to predict the missing column from the others. Most accurate, most effort.</p></div>
+    </div>
+
+    <h4>Outliers vs anomalies</h4>
+    <p>The <span data-tip="Interquartile Range: Q3−Q1. Outlier = beyond Q1−1.5·IQR or Q3+1.5·IQR.">IQR rule</span> and <span data-tip="Z-score: (x − mean) / std. |z| &gt; 3 commonly flags an outlier in a roughly-normal column.">z-score</span> flag <i>statistical</i> outliers. Not all outliers are errors — a $5M house in a low-cost neighbourhood may be real. Before you drop, ask: is this a data-entry mistake (an anomaly) or a rare but legitimate observation (an outlier)?</p>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · the cleaning pipeline</h3>
+    <div class="sub">~ a chain that turns raw into trustworthy ~</div>
+    <svg class="wf-svg" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 130 80 L 170 80"  marker-end="url(#ar3)"/>
+        <path d="M 290 80 L 330 80"  marker-end="url(#ar3)"/>
+        <path d="M 470 80 L 510 80"  marker-end="url(#ar3)"/>
+        <path d="M 650 80 L 690 80"  marker-end="url(#ar3)"/>
+        <path d="M 810 80 L 850 80"  marker-end="url(#ar3)"/>
+      </g>
+      <g class="wf-node" data-tip="Read the raw CSV from disk.">
+        <rect x="10" y="50" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="70" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="70" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">raw input</text>
+      </g>
+      <g class="wf-node" data-tip="Fill or remove missing values per column. Strategies: mean, median, fixed value, drop.">
+        <rect x="170" y="50" width="120" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="230" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Missing Value</text>
+        <text x="230" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">impute or drop</text>
+      </g>
+      <g class="wf-node" data-tip="Lowercase, trim, replace, regex — clean strings column-by-column.">
+        <rect x="330" y="50" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="400" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">String Manipulation</text>
+        <text x="400" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">normalise text</text>
+      </g>
+      <g class="wf-node" data-tip="Detect outliers using IQR (1.5× rule). Options: drop, replace with median, or keep and flag.">
+        <rect x="510" y="50" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="580" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Numeric Outliers</text>
+        <text x="580" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">IQR rule</text>
+      </g>
+      <g class="wf-node" data-tip="Removes duplicate rows based on a chosen subset of columns.">
+        <rect x="690" y="50" width="160" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="770" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Duplicate Row Filter</text>
+        <text x="770" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">unique rows</text>
+      </g>
+      <g class="wf-node" data-tip="Writes the cleaned table back to disk as a CSV.">
+        <rect x="850" y="50" width="40" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="870" y="75" text-anchor="middle" font-family="Quicksand" font-size="10" font-weight="700" fill="#a8740d">CSV</text>
+        <text x="870" y="92" text-anchor="middle" font-family="Quicksand" font-size="9" fill="#6f2c54">writer</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · NYC Airbnb — the deep clean</h3>
+    <div class="sub">~ from raw mess to trustworthy table ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>~49k Airbnb listings in NYC with price, host name, neighbourhood group, room type, reviews. Famously messy: prices of $0 and $10,000, duplicate hosts, inconsistent neighbourhood spellings. <a href="https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data" target="_blank" rel="noopener">Get it on Kaggle</a>.</p>
+        <h4>The decision</h4>
+        <p>You're advising a host who's about to list a Brooklyn studio. They need a defensible price recommendation — but only after the dataset is trustworthy.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Profile the data with <code>Statistics</code> — note missing counts per column.</li>
+          <li>Drop the obviously broken rows ($0 prices, future review dates).</li>
+          <li>Normalise <code>neighbourhood</code> strings: lowercase, trim, fix common typos.</li>
+          <li>Run <code>Numeric Outliers</code> on price — but keep luxury listings separately.</li>
+          <li>Deduplicate by <code>host_id + room_type + latitude + longitude</code>.</li>
+          <li>Export a cleaned CSV and document every decision in a workflow annotation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A cleaned <code>airbnb_clean.csv</code> + an annotated KNIME workflow where each node carries a one-line yellow sticky explaining what it does and why.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s3-a"><label>I can profile a dataset for missing values and explain MCAR / MAR / MNAR.</label></li>
+      <li><input type="checkbox" data-cid="s3-b"><label>I can configure <code>Missing Value</code> to use different strategies per column.</label></li>
+      <li><input type="checkbox" data-cid="s3-c"><label>I can detect outliers with IQR and decide whether to drop, cap, or keep.</label></li>
+      <li><input type="checkbox" data-cid="s3-d"><label>I can normalise a messy string column (trim, lowercase, regex-replace).</label></li>
+      <li><input type="checkbox" data-cid="s3-e"><label>I can deduplicate rows on a composite key.</label></li>
+      <li><input type="checkbox" data-cid="s3-f"><label>I annotate every node in the workflow with its purpose.</label></li>
+      <li><input type="checkbox" data-cid="s3-g"><label>I have exported a clean version of the Airbnb dataset.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the cleaning hall of shame ~</div>
+    <ul>
+      <li><b>Dropping NA blindly.</b> If 30% of a column is missing and it correlates with the target, dropping rows nukes your signal.</li>
+      <li><b>Treating every outlier as an error.</b> The $5M Manhattan penthouse is a real listing, not a typo.</li>
+      <li><b>Mean-imputing skewed columns.</b> Median is almost always safer than mean for prices, salaries, time-on-page.</li>
+      <li><b>No audit trail.</b> "Why did the rowcount drop from 50k to 32k?" — three weeks later, nobody remembers. Annotate every node.</li>
+      <li><b>Cleaning the test set with the train set's stats.</b> Compute imputation on train, apply to test. Otherwise you leak.</li>
+      <li><b>Stringly-typed dates.</b> <code>"2026-05-28"</code> is a date, not a string. Convert with <code>String to Date&amp;Time</code>.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="02-collection.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Data Collection &amp; Sourcing</span>
+    </a>
+    <a href="04-statistics.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Statistics &amp; Probability</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      class="current" data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 9 · Communication &amp; Reporting — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 9 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 9 · deliver the insight ~</div>
+    <h1>Communication &amp; <em>Reporting</em></h1>
+    <p class="lead">The chart that nobody understood didn't happen. The analyst's job ends when a person takes an action — not when the workflow finishes running.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li><span data-tip="Bottom Line Up Front: lead with the answer.">BLUF</span>, the <span data-tip="Top-down structure: main idea → groups of arguments → supporting facts. Barbara Minto, McKinsey.">pyramid principle</span>, and <span data-tip="Situation → Complication → Question → Answer. A four-part narrative structure.">SCQA</span></li>
+        <li>stakeholder mapping &amp; audience layering</li>
+        <li>turning findings into <i>recommendations</i></li>
+        <li>shipping with KNIME <code>Components</code>, <code>Report Designer</code>, and the Hub</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>An analysis with a brilliant finding and a bad delivery is worth zero. An analysis with a good finding and a clear delivery moves the business. Communication is not a soft skill — it's <i>the</i> skill.</p>
+    <p>You'll learn to package the same finding three ways: for an executive (one sentence), for a manager (one slide), and for a peer (the full notebook). All three exist for every project.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>The narrative scaffolds</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>BLUF</h5><p>Bottom Line Up Front. Start with the recommendation, then justify it. The opposite of academic writing — and the right opposite for business.</p></div>
+      <div class="concept"><h5>Pyramid principle</h5><p>One headline, supported by 3 grouped arguments, each supported by 3 facts. The shape of every McKinsey deck for fifty years.</p></div>
+      <div class="concept"><h5>SCQA</h5><p>Situation (what's true), Complication (what changed), Question (what to do), Answer (your recommendation). A natural narrative arc.</p></div>
+      <div class="concept"><h5>STAR for findings</h5><p>Situation, Task, Action, Result. Useful for the "what we did" section of any report.</p></div>
+    </div>
+
+    <h4>Knowing your audience</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Executive</h5><p>One sentence. One number. One action. They want the headline, not the method. Save the regression details for the appendix.</p></div>
+      <div class="concept"><h5>Manager</h5><p>One page. The headline + the 3 supporting findings + a clear recommendation with risks named.</p></div>
+      <div class="concept"><h5>Peer analyst</h5><p>The full notebook. They want to audit your method, find the bugs, build on top.</p></div>
+      <div class="concept"><h5>Stakeholder who'll execute</h5><p>The "what do I do Monday?" version. Concrete steps, named owners, deadlines.</p></div>
+    </div>
+
+    <h4>The honest analyst's caveats</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Data caveats</h5><p>Date range, missing segments, known quality issues. State them upfront. Trust compounds.</p></div>
+      <div class="concept"><h5>Assumptions</h5><p>List the assumptions that, if violated, would flip your recommendation.</p></div>
+      <div class="concept"><h5>Confidence</h5><p>Don't fake certainty. "We're 80% confident X, 50% confident Y" is more useful than false precision.</p></div>
+      <div class="concept"><h5>What it doesn't say</h5><p>Pre-empt the misinterpretation. "This does <i>not</i> mean Z" saves three follow-up meetings.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · ship the insight</h3>
+    <div class="sub">~ from analysis to delivery ~</div>
+    <svg class="wf-svg" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 130 L 270 130" marker-end="url(#ar9)"/>
+        <path d="M 410 130 Q 480 50  530 50"  marker-end="url(#ar9)"/>
+        <path d="M 410 130 L 530 130" marker-end="url(#ar9)"/>
+        <path d="M 410 130 Q 480 210 530 210" marker-end="url(#ar9)"/>
+      </g>
+      <g class="wf-node" data-tip="The analytic workflow you built in stages 1–8.">
+        <rect x="30" y="100" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="125" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">Analysis Output</text>
+        <text x="90" y="143" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">tables + charts</text>
+      </g>
+      <g class="wf-node" data-tip="Wrap the visuals, headers, and parameters into a reusable, parameter-driven sub-workflow.">
+        <rect x="270" y="100" width="140" height="60" rx="10" fill="#f3e9ff" stroke="#b89bda" stroke-width="2"/>
+        <text x="340" y="125" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#6c2bb5">Component</text>
+        <text x="340" y="143" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">narrated dashboard</text>
+      </g>
+      <g class="wf-node" data-tip="BIRT-based drag-and-drop layout. PDF or HTML output.">
+        <rect x="530" y="20" width="160" height="60" rx="10" fill="#f8c8da" stroke="#e85a9b" stroke-width="2"/>
+        <text x="610" y="45" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Report Designer</text>
+        <text x="610" y="63" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">PDF / HTML export</text>
+      </g>
+      <g class="wf-node" data-tip="Push an updated dataset into a Power BI workspace.">
+        <rect x="530" y="100" width="160" height="60" rx="10" fill="#f8c8da" stroke="#e85a9b" stroke-width="2"/>
+        <text x="610" y="125" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Power BI Writer</text>
+        <text x="610" y="143" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">live dashboard</text>
+      </g>
+      <g class="wf-node" data-tip="Email the stakeholder with the report attached.">
+        <rect x="530" y="180" width="160" height="60" rx="10" fill="#f8c8da" stroke="#e85a9b" stroke-width="2"/>
+        <text x="610" y="205" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Send Email</text>
+        <text x="610" y="223" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">deliver with caveats</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> Input</span>
+      <span><i style="background:#f3e9ff;border:1px solid #b89bda"></i> Composition</span>
+      <span><i style="background:#f8c8da;border:1px solid #e85a9b"></i> Delivery</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Project · publish a Kaggle notebook with narrative</h3>
+    <div class="sub">~ your first portfolio piece ~</div>
+    <div class="grid">
+      <div>
+        <h4>The brief</h4>
+        <p>Take any of stages 2–8's projects. Publish it as a <a href="https://www.kaggle.com/code" target="_blank" rel="noopener">Kaggle Notebook</a> with a Markdown narrative. This is the artefact future employers will read.</p>
+        <h4>The decision</h4>
+        <p>Convince a stranger (a hiring manager, a peer, a stakeholder) that you can move a number — not just produce charts.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Open with a <b>BLUF</b> headline — your recommendation in one sentence.</li>
+          <li>Then SCQA: Situation, Complication, Question, Answer.</li>
+          <li>For each chart, write a <b>punchline title</b> + a one-sentence interpretation.</li>
+          <li>List your data caveats and assumptions <i>before</i> the analysis.</li>
+          <li>End with a <b>recommendation section</b> — specific actions, named owners (even hypothetical), timelines.</li>
+          <li>Add an appendix for method details. Most readers won't open it. That's fine.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A public Kaggle notebook with: punchline headline, SCQA narrative, 3 charts with punchline titles, caveats, and 1–3 specific recommendations.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s9-a"><label>I can BLUF an analysis in one sentence.</label></li>
+      <li><input type="checkbox" data-cid="s9-b"><label>I can write an SCQA narrative for any project.</label></li>
+      <li><input type="checkbox" data-cid="s9-c"><label>I tailor the same finding for executive, manager, and peer audiences.</label></li>
+      <li><input type="checkbox" data-cid="s9-d"><label>I title every chart with its punchline, not its axes.</label></li>
+      <li><input type="checkbox" data-cid="s9-e"><label>I state data caveats and assumptions <i>before</i> the analysis.</label></li>
+      <li><input type="checkbox" data-cid="s9-f"><label>I end every report with concrete recommendations (not findings).</label></li>
+      <li><input type="checkbox" data-cid="s9-g"><label>I have published at least one Kaggle Notebook with narrative.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the communication hall of shame ~</div>
+    <ul>
+      <li><b>Data dump.</b> Twelve charts, zero narrative. Your reader's eyes glaze. Pick 3, label punchlines, cut the rest.</li>
+      <li><b>Findings without recommendations.</b> "Revenue dropped 12%" is a finding. "Cut spend in channel X by 30%" is a recommendation.</li>
+      <li><b>Jargon at the wrong level.</b> "ROC-AUC of 0.87" is for peers. "8 out of 10 risky transactions caught" is for executives.</li>
+      <li><b>Hiding the method.</b> Always allow audit. An appendix is your reputation insurance.</li>
+      <li><b>Faking certainty.</b> "Revenue will grow 12% next quarter" is brittle. "Most likely scenario: +12%, with downside −3%" is robust.</li>
+      <li><b>No caveats.</b> The first stakeholder question is always "but what about…?". Pre-empt it.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="08-modelling.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Predictive Modelling</span>
+    </a>
+    <a href="10-domain.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Domain &amp; Soft Skills</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" class="current" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

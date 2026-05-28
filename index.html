@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Analyst — Big Picture · A girly infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="index.html">Data Analyst <small>~ the big picture ~</small></a>
+    <div class="progress" data-tip="Your overall journey progress — toggle any stage card below to update it.">
+      <i data-overall-fill style="width:0%"></i>
+    </div>
+    <span class="progress-text" data-overall-text>0 / 10 stages · 0%</span>
+    <div class="nav-links">
+      <a href="index.html" class="active">map</a>
+      <a href="stages/01-foundations.html">stages</a>
+    </div>
+  </div>
+</nav>
+
+<svg class="sparkle s1" viewBox="0 0 24 24"><path d="M12 2 L13.5 9 L21 12 L13.5 15 L12 22 L10.5 15 L3 12 L10.5 9 Z" fill="#f49ec2"/></svg>
+<svg class="sparkle s2" viewBox="0 0 24 24"><path d="M12 2 L13.5 9 L21 12 L13.5 15 L12 22 L10.5 15 L3 12 L10.5 9 Z" fill="#d9c4f0"/></svg>
+<svg class="sparkle s3" viewBox="0 0 24 24"><path d="M12 2 L13.5 9 L21 12 L13.5 15 L12 22 L10.5 15 L3 12 L10.5 9 Z" fill="#ffd6a5"/></svg>
+<svg class="sparkle s4" viewBox="0 0 24 24"><path d="M12 2 L13.5 9 L21 12 L13.5 15 L12 22 L10.5 15 L3 12 L10.5 9 Z" fill="#f8c8da"/></svg>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1 class="title">Becoming a <em>Data Analyst</em><br/>without writing a line of code</h1>
+    <p class="tagline">
+      The complete end-to-end big picture — built around
+      <b data-tip="KNIME is a free, open-source visual analytics tool. You build workflows by dragging and connecting 'nodes' on a canvas — no code required.">KNIME</b>
+      (open-source, no-code) and
+      <b data-tip="Kaggle is a community of data people. It hosts thousands of free datasets, hands-on competitions, and shared notebooks you can learn from.">Kaggle</b>
+      problems. Goal: <i>develop problem solving through data</i>.
+    </p>
+    <div class="pills">
+      <span class="pill" data-tip="The community roadmap that inspired this page. It outlines the skills a working data analyst needs.">
+        <span class="dot"></span> roadmap.sh / data-analyst
+      </span>
+      <span class="pill knime" data-tip="The open-source platform we use throughout — drag-and-drop analytics with no Python or R required.">
+        <span class="dot"></span> KNIME Analytics Platform
+      </span>
+      <span class="pill kaggle" data-tip="Real-world datasets and competitions you can practice on for free.">
+        <span class="dot"></span> Kaggle datasets &amp; notebooks
+      </span>
+      <span class="pill cycle" data-tip="CRISP-DM: Cross-Industry Standard Process for Data Mining. A six-phase loop that's still the industry's de-facto methodology.">
+        <span class="dot"></span> CRISP-DM mindset
+      </span>
+    </div>
+  </header>
+
+  <!-- BIG PICTURE FLOW -->
+  <div class="section-head">
+    <span class="num">01</span>
+    <h2>The Big Picture</h2>
+    <p>Every analysis is one loop, repeated. Start with a question, end with a decision.</p>
+  </div>
+
+  <div class="flow">
+    <div class="step" data-tip="The single most underrated step. A good question is specific, measurable, and tied to a decision someone will actually make.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div>
+      <h4>Ask</h4><p>frame the business question</p>
+    </div>
+    <div class="step" data-tip="Pull data from databases, files, APIs or scrapes. Mind the licensing and the encoding.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+      <h4>Collect</h4><p>pull data from sources</p>
+    </div>
+    <div class="step" data-tip="Handle missing values, dedupe, fix types, normalise strings. This is where 70–80% of analyst time goes.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 6l3 14h12l3-14M9 10v6M15 10v6"/></svg></div>
+      <h4>Clean</h4><p>fix, fill, filter</p>
+    </div>
+    <div class="step" data-tip="Exploratory Data Analysis — group, slice, plot. Let the data surprise you before you start modelling.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 20V8M9 20V4M15 20v-9M21 20v-6"/></svg></div>
+      <h4>Explore</h4><p>find shapes &amp; signals</p>
+    </div>
+    <div class="step" data-tip="Formalise what you saw with a statistical test or ML model. Pick the simplest model that answers the question.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 18l6-6 4 4 6-8"/><circle cx="4" cy="18" r="1.5" fill="white"/><circle cx="20" cy="8" r="1.5" fill="white"/></svg></div>
+      <h4>Model</h4><p>predict &amp; classify</p>
+    </div>
+    <div class="step" data-tip="A chart that didn't change a decision was a waste of pixels. End every analysis with a recommendation.">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H7l-3 3z"/></svg></div>
+      <h4>Tell</h4><p>recommend an action</p>
+    </div>
+  </div>
+
+  <!-- STAGES TIMELINE -->
+  <div class="section-head">
+    <span class="num">02</span>
+    <h2>The Journey, Stage by Stage</h2>
+    <p>Each stage = a skill, a KNIME workflow, and a Kaggle dataset. Click <i>Dig deeper</i> for the full lesson.</p>
+  </div>
+
+  <div class="timeline">
+
+    <!-- STAGE 1 -->
+    <section class="stage left" data-stage="1" id="stage-1">
+      <div class="card">
+        <div class="kicker">~ orientation ~</div>
+        <h3>Foundations &amp; Mindset</h3>
+        <p class="why">Understand what data analysis actually <i>is</i>: turning curiosity into evidence. Learn the difference between
+          <span data-tip="Analyst = answers business questions with existing data. Scientist = builds predictive models. Engineer = builds the pipelines that move the data.">analyst, scientist, and engineer</span>.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="Nominal (labels), Ordinal (ranks), Interval (no true zero), Ratio (true zero).">data types</span>: nominal, ordinal, interval, ratio</li>
+              <li><span data-tip="Structured: rows and columns (CSV, DB). Unstructured: text, images, audio.">structured vs unstructured</span> data</li>
+              <li>asking <i>answerable</i> questions</li>
+              <li><span data-tip="CRISP-DM: Business → Data → Prep → Model → Eval → Deploy. Then back to Business.">the CRISP-DM lifecycle</span></li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME first steps</h5>
+            <ul>
+              <li>install <span data-tip="The free desktop application. Download from knime.com/downloads — Windows, Mac, Linux.">KNIME Analytics Platform</span></li>
+              <li>tour the <code data-tip="The canvas where you drag nodes and connect them with arrows. Each arrow carries a data table from one node to the next.">Workflow Editor</code></li>
+              <li>browse the <code data-tip="A searchable tree on the left side of KNIME with every available node, organised by category.">Node Repository</code></li>
+              <li>open <code data-tip="A free public catalogue of workflows shared by the community. Drag them straight into your canvas.">KNIME Hub</code> examples</li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="The classic beginner challenge. Predict which passengers survived. Famous because it teaches the whole pipeline on a tiny clean dataset.">Titanic — Machine Learning from Disaster</b> — your hello-world. Just <i>look</i> at the data and write down five questions.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/01-foundations.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="1">mark as mastered</button>
+        </div>
+      </div>
+      <div class="node"><div class="ring">1</div></div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage right" data-stage="2" id="stage-2">
+      <div class="node"><div class="ring">2</div></div>
+      <div class="card">
+        <div class="kicker">~ where data lives ~</div>
+        <h3>Data Collection &amp; Sourcing</h3>
+        <p class="why">Real data lives in messy places: CSVs, Excels,
+          <span data-tip="Application Programming Interfaces — endpoints you can call over the web to fetch JSON data.">APIs</span>,
+          databases, scraped pages. Learn to <i>connect</i> before you analyse.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li>file formats: <span data-tip="Comma-Separated Values — the universal flat file.">CSV</span>, <span data-tip="JavaScript Object Notation — nested key/value pairs.">JSON</span>, <span data-tip="Columnar binary format. Smaller, faster than CSV for big data.">Parquet</span>, XLSX</li>
+              <li>relational vs <span data-tip="Document, key-value, or graph databases that don't enforce a strict schema. e.g. MongoDB.">NoSQL</span> sources</li>
+              <li><span data-tip="REpresentational State Transfer — the most common web API style. You send HTTP GET / POST requests, you get JSON back.">REST APIs</span> and pagination</li>
+              <li>data licensing &amp; provenance</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Reads a CSV file into a KNIME table. Auto-detects delimiter and column types.">CSV Reader</code> · <code data-tip="Reads an .xlsx or .xls workbook, one sheet at a time.">Excel Reader</code></li>
+              <li><code data-tip="Reads a JSON file or string into a hierarchical KNIME table.">JSON Reader</code> · <code data-tip="Reads Parquet (Hadoop/Spark) columnar files efficiently.">Parquet Reader</code></li>
+              <li><code data-tip="Opens a connection to a relational database (Postgres, MySQL, SQLite, etc).">DB Connector</code> + <code data-tip="Runs a SQL query against the connected DB and returns results as a KNIME table.">DB Query Reader</code></li>
+              <li><code data-tip="Performs an HTTP GET request to a REST endpoint and returns the body.">GET Request</code> (REST Web Services)</li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="Annual happiness scores by country, one CSV per year. Perfect for practising multi-file joins.">World Happiness Report</b> — multiple CSVs across years; combine them with <code data-tip="Stacks two tables vertically, matching columns by name.">Concatenate</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/02-collection.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="2">mark as mastered</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage left" data-stage="3" id="stage-3">
+      <div class="card">
+        <div class="kicker">~ the unglamorous 80% ~</div>
+        <h3>Data Cleaning &amp; Preparation</h3>
+        <p class="why">Reality is dirty: missing values, typos, duplicates, weird types. Cleaning is the single highest-leverage skill of an analyst.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="Filling missing values. Strategies: drop, mean/median, mode, model-predicted, or domain default.">imputation</span> strategies</li>
+              <li><span data-tip="Interquartile Range method: flag values below Q1−1.5·IQR or above Q3+1.5·IQR.">outlier detection (IQR, z-score)</span></li>
+              <li>string normalisation, <span data-tip="Regular expressions: pattern-matching language for text. e.g. /^\\d{5}$/ matches a 5-digit zip code.">regex</span></li>
+              <li>type coercion &amp; dedup</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Fills or removes missing values, per column, with strategies like mean/median/fixed.">Missing Value</code> · <code data-tip="Removes duplicate rows based on a chosen set of columns.">Duplicate Row Filter</code></li>
+              <li><code data-tip="Apply expression-based transformations to string columns (e.g. lowercase, trim, replace).">String Manipulation</code> · <code data-tip="Splits one cell into multiple columns on a delimiter.">Cell Splitter</code></li>
+              <li><code data-tip="Apply IF/THEN expressions to derive new columns. Like Excel's IF on steroids.">Rule Engine</code> · <code data-tip="Apply mathematical formulas across columns to produce a new numeric column.">Math Formula</code></li>
+              <li><code data-tip="Detects outliers using box-plot statistics (IQR rule) per numeric column.">Numeric Outliers</code> · <code data-tip="Keeps or removes whole columns from the table.">Column Filter</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="~50k Airbnb listings in NYC with prices, host names, neighbourhoods, reviews. Famously messy — perfect cleaning gym.">New York City Airbnb Open Data</b> — clean prices, neighbourhoods, host names.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/03-cleaning.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="3">mark as mastered</button>
+        </div>
+      </div>
+      <div class="node"><div class="ring">3</div></div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage right" data-stage="4" id="stage-4">
+      <div class="node"><div class="ring">4</div></div>
+      <div class="card">
+        <div class="kicker">~ the maths under the hood ~</div>
+        <h3>Statistics &amp; Probability</h3>
+        <p class="why">Statistics is the analyst's grammar. Learn enough to know when a pattern is real and when it's just noise.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li>mean, median, variance, <span data-tip="Asymmetry of a distribution. Positive skew = long right tail (e.g. income).">skew</span>, <span data-tip="Tailedness of a distribution. High kurtosis = more extreme outliers than a normal curve.">kurtosis</span></li>
+              <li>distributions: normal, binomial, <span data-tip="Counts of rare events per unit time. e.g. customer arrivals per hour.">Poisson</span></li>
+              <li><span data-tip="The probability of seeing data this extreme if the null hypothesis were true. p &lt; 0.05 is a common (and overused) threshold.">hypothesis tests &amp; p-values</span></li>
+              <li><span data-tip="Two variables can move together without one causing the other. e.g. ice cream sales and drowning rates both rise in summer.">correlation ≠ causation</span></li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Produces descriptive stats per column: mean, median, std, min, max, missing count, quartiles.">Statistics</code> · <code data-tip="Pearson correlation coefficient between every pair of numeric columns.">Linear Correlation</code></li>
+              <li><code data-tip="Tests whether means of 3+ groups differ significantly.">One-way ANOVA</code></li>
+              <li><code data-tip="Tests whether two group means differ significantly (Student's t-test).">Independent groups t-test</code></li>
+              <li><code data-tip="Builds contingency tables of category × category, with chi-square test.">Crosstab</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="Math, reading, writing scores plus demographics for 1000 students. Lovely tiny dataset for hypothesis tests.">Student Performance in Exams</b> — test whether gender, lunch, or prep course actually move scores.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/04-statistics.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="4">mark as mastered</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5 -->
+    <section class="stage left" data-stage="5" id="stage-5">
+      <div class="card">
+        <div class="kicker">~ ask the data questions ~</div>
+        <h3>Exploratory Data Analysis (EDA)</h3>
+        <p class="why">EDA is the conversation between you and your dataset. Slice, dice, group, plot — until the data tells you something interesting.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="One variable (univariate), two (bivariate), or more (multivariate). The dimensionality of your question.">univariate, bivariate, multivariate</span> views</li>
+              <li>group-by thinking</li>
+              <li>profiling shapes &amp; gaps</li>
+              <li>spotting <span data-tip="When a trend appears in subgroups but reverses (or disappears) in the aggregated data. Always segment.">Simpson's paradox</span></li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Group rows by one or more columns and aggregate the rest (sum, mean, count, etc).">GroupBy</code> · <code data-tip="Reshape long data into wide format — like Excel pivot tables.">Pivoting</code></li>
+              <li><code data-tip="Distribution chart of one numeric column with adjustable bin width.">Histogram</code> · <code data-tip="Five-number summary chart: min/Q1/median/Q3/max with outliers marked.">Box Plot</code></li>
+              <li><code data-tip="X vs Y dots. Adjustable colour, size, and shape by other columns.">Scatter Plot</code> · <code data-tip="2D matrix of colour intensity — great for correlation matrices or category × category counts.">Heatmap</code></li>
+              <li><code data-tip="Interactive table view with auto-generated charts per column. KNIME's killer EDA node.">Data Explorer</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="~114k Spotify tracks with danceability, energy, tempo, valence, etc. Perfect for clustering and EDA.">Spotify Tracks Dataset</b> — what makes a song danceable? Which genres cluster by energy and tempo?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/05-eda.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="5">mark as mastered</button>
+        </div>
+      </div>
+      <div class="node"><div class="ring">5</div></div>
+    </section>
+
+    <!-- STAGE 6 -->
+    <section class="stage right" data-stage="6" id="stage-6">
+      <div class="node"><div class="ring">6</div></div>
+      <div class="card">
+        <div class="kicker">~ make it sing ~</div>
+        <h3>Visualization &amp; Storytelling</h3>
+        <p class="why">Charts are decisions in disguise. Pick the right form, drop the chart-junk, and lead the reader to the conclusion.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="Compare → bar. Distribute → histogram. Compose → stacked area. Relate → scatter. Trend → line.">chart selection by intent</span></li>
+              <li>colour and accessibility</li>
+              <li>annotation as narration</li>
+              <li>dashboard layout</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Categorical comparison. Use horizontal bars for long labels.">Bar Chart</code> · <code data-tip="Continuous trend over time. Connect dots with a line.">Line Plot</code></li>
+              <li><code data-tip="Composition over time — parts of a whole, stacked.">Stacked Area</code> · <code data-tip="Radial hierarchy chart — concentric rings show category nesting.">Sunburst Chart</code></li>
+              <li><code data-tip="Small-multiple grid: same chart repeated across categories.">Tile View</code> · <code data-tip="Word cloud sized by frequency.">Tag Cloud</code></li>
+              <li><code data-tip="Exports your KNIME table directly to a Tableau .hyper file.">Tableau Writer</code> · <code data-tip="Pushes data into a Power BI dataset via REST.">Power BI Writer</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="~8800 Netflix titles with year, country, genre, type, rating. Tiny but tells a great story.">Netflix Movies and TV Shows</b> — build a single-page dashboard answering: <i>how has Netflix's catalogue shifted over a decade?</i></li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/06-visualization.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="6">mark as mastered</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7 -->
+    <section class="stage left" data-stage="7" id="stage-7">
+      <div class="card">
+        <div class="kicker">~ talk to databases ~</div>
+        <h3>SQL &amp; Databases</h3>
+        <p class="why">SQL is the lingua franca of data. Even in no-code KNIME you'll write SQL inside <code data-tip="A KNIME node that runs arbitrary SQL against a connected database and returns the result.">DB Query</code> nodes — it's unavoidable, and a superpower.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><code data-tip="The core SQL clauses: SELECT (columns), WHERE (filter), GROUP BY (aggregate), JOIN (combine tables).">SELECT · WHERE · GROUP BY · JOIN</code></li>
+              <li><span data-tip="Functions that compute over a moving window of rows. ROW_NUMBER, RANK, LAG, LEAD, SUM OVER, etc.">window functions</span></li>
+              <li><span data-tip="Common Table Expressions: temporary named result sets inside a query. Defined with WITH.">CTEs</span> &amp; subqueries</li>
+              <li>schema design &amp; <span data-tip="Database structures that speed up lookups, like a book's index. Trade write speed for read speed.">indexes</span> (basics)</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Establish a JDBC connection to a database. Configure once, reuse everywhere.">DB Connector</code> · <code data-tip="Pick a single table from the connected DB to work with.">DB Table Selector</code></li>
+              <li><code data-tip="Runs your SQL and pulls the result into KNIME.">DB Query Reader</code> · <code data-tip="Runs arbitrary SQL DDL/DML (CREATE, INSERT, UPDATE) against the connected DB.">DB SQL Executor</code></li>
+              <li><code data-tip="Group-by aggregation pushed down into the database engine.">DB GroupBy</code> · <code data-tip="Join two DB tables server-side — no data transfer to KNIME.">DB Joiner</code></li>
+              <li><code data-tip="Writes a KNIME table back into a DB table (append, overwrite, or upsert).">DB Writer</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="A free interactive SQL detective story by Knight Lab. Load into SQLite, point KNIME at it, solve the case.">SQL Murder Mystery</b> + <b data-tip="A sample database of a fictional music store with tracks, customers, invoices. Classic JOIN practice.">Chinook</b> — load into SQLite, point KNIME at it, solve the case.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/07-sql.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="7">mark as mastered</button>
+        </div>
+      </div>
+      <div class="node"><div class="ring">7</div></div>
+    </section>
+
+    <!-- STAGE 8 -->
+    <section class="stage right" data-stage="8" id="stage-8">
+      <div class="node"><div class="ring">8</div></div>
+      <div class="card">
+        <div class="kicker">~ predict the future ~</div>
+        <h3>Predictive Modelling (ML basics)</h3>
+        <p class="why">An analyst doesn't need to invent algorithms — they need to <i>choose</i> them and <i>evaluate</i> them. Drag, drop, score, iterate.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="Hold out part of your data so the model can't peek at it during training. Typical split: 70% train, 30% test.">train/test split</span> &amp; <span data-tip="Train and evaluate on K different splits to get a robust performance estimate.">cross-validation</span></li>
+              <li><span data-tip="Classification predicts a category. Regression predicts a number. Clustering finds groups without labels.">classification vs regression vs clustering</span></li>
+              <li><span data-tip="Accuracy = % right. F1 = balance of precision & recall. ROC-AUC = how well the model ranks positives. RMSE = avg error for regression.">metrics</span>: accuracy, F1, ROC-AUC, RMSE</li>
+              <li><span data-tip="When the model memorises the training data instead of learning general patterns. Test performance crashes.">overfitting</span> &amp; feature importance</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="Splits a table into two parts by a chosen ratio or row count. The standard way to make train/test sets.">Partitioning</code> · <code data-tip="Automates K-fold cross-validation — pair with X-Aggregator to collect results.">X-Partitioner</code></li>
+              <li><code data-tip="Trains a single decision tree on labelled data.">Decision Tree Learner</code> / <code data-tip="Applies a trained decision tree to new rows.">Predictor</code></li>
+              <li><code data-tip="Ensemble of many decision trees with averaged predictions. Robust baseline.">Random Forest</code> · <code data-tip="Linear classifier with probabilities — fast, interpretable.">Logistic Regression</code></li>
+              <li><code data-tip="Compares predicted vs actual labels — gives accuracy, confusion matrix.">Scorer</code> · <code data-tip="Plots the Receiver Operating Characteristic curve and computes AUC.">ROC Curve</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li><b data-tip="79 features about 1460 homes in Ames, Iowa. Predict the sale price. Open-ended — perfect for trying different models.">House Prices — Advanced Regression Techniques</b> — submit, climb the leaderboard, learn from the gap.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/08-modelling.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="8">mark as mastered</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9 -->
+    <section class="stage left" data-stage="9" id="stage-9">
+      <div class="card">
+        <div class="kicker">~ deliver the insight ~</div>
+        <h3>Communication &amp; Reporting</h3>
+        <p class="why">The chart that nobody understood didn't happen. Learn to package insight for executives, engineers, and everyone in between.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li><span data-tip="Bottom Line Up Front: lead with the answer, then explain how you got there. The military's secret to good briefings.">BLUF</span>: bottom line up front</li>
+              <li>stakeholder mapping</li>
+              <li><span data-tip="Situation, Complication, Question, Answer: a 4-part narrative structure (Barbara Minto).">SCQA</span> / <span data-tip="Top-down structure: main idea, supported by groups of arguments, each supported by facts.">pyramid principle</span></li>
+              <li>ethics &amp; data caveats</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME nodes</h5>
+            <ul>
+              <li><code data-tip="KNIME's built-in report designer based on Eclipse BIRT. Drag fields onto pages, generate PDF/HTML.">Report Designer</code> (BIRT)</li>
+              <li><code data-tip="Sends an email with the workflow output as body or attachment.">Send Email</code> · <code data-tip="Wraps a workflow into a callable REST service. Powerful for productionising.">Workflow Service</code></li>
+              <li><code data-tip="Bundle a sub-workflow into one reusable, parameter-driven node. KNIME's answer to functions.">Components</code> for reusable apps</li>
+              <li>deploy to <code data-tip="The commercial deployment platform for KNIME workflows. Schedule, share, monitor.">KNIME Business Hub</code></li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li>Take any earlier project and publish it as a <b data-tip="Kaggle's hosted Jupyter notebooks. Free GPU, social commenting, version control.">Kaggle Notebook</b> with a Markdown narrative: question → method → finding → recommendation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/09-communication.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="9">mark as mastered</button>
+        </div>
+      </div>
+      <div class="node"><div class="ring">9</div></div>
+    </section>
+
+    <!-- STAGE 10 -->
+    <section class="stage right" data-stage="10" id="stage-10">
+      <div class="node"><div class="ring">10</div></div>
+      <div class="card">
+        <div class="kicker">~ become irreplaceable ~</div>
+        <h3>Domain &amp; Soft Skills</h3>
+        <p class="why">Tools are commodities. What multiplies your value is fluency in a domain — finance, healthcare, retail, ops — and the soft skills to ask the right next question.</p>
+        <div class="grid2">
+          <div class="box skills">
+            <h5>You learn</h5>
+            <ul>
+              <li>industry KPIs (<span data-tip="Customer Lifetime Value — total expected revenue from a customer.">LTV</span>, <span data-tip="Customer Acquisition Cost — what you spend to get one customer.">CAC</span>, <span data-tip="Average Order Value — revenue per transaction.">AOV</span>, churn, <span data-tip="Net Promoter Score: -100 to 100, asks 'how likely are you to recommend us?'">NPS</span>…)</li>
+              <li><span data-tip="Specific, Measurable, Achievable, Relevant, Time-bound — a checklist for good questions.">SMART</span> questions &amp; assumption mapping</li>
+              <li>ethics, bias, privacy (<span data-tip="EU General Data Protection Regulation. Defines consent, right-to-be-forgotten, data minimisation. Touches anyone with EU users.">GDPR</span>)</li>
+              <li>negotiating scope with stakeholders</li>
+            </ul>
+          </div>
+          <div class="box knime">
+            <h5>KNIME habits</h5>
+            <ul>
+              <li>build a personal <i>workflow library</i></li>
+              <li>turn repeated logic into <code data-tip="Reusable, parameter-driven sub-workflows. The closest KNIME has to a function or module.">Components</code></li>
+              <li>version with <code>KNIME Hub</code></li>
+              <li>contribute back examples</li>
+            </ul>
+          </div>
+          <div class="box kaggle" style="grid-column: span 2;">
+            <h5>Practice on Kaggle</h5>
+            <ul>
+              <li>Pick <i>one</i> vertical (e.g. retail) and complete three Kaggle datasets in it. Compound, don't sprawl.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="stages/10-domain.html">Dig deeper →</a>
+          <button class="btn ghost" data-stage-toggle="10">mark as mastered</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /timeline -->
+
+  <!-- PROBLEM-SOLVING CYCLE -->
+  <div class="section-head">
+    <span class="num">03</span>
+    <h2>The Problem-Solving Cycle</h2>
+    <p>Click any petal to jump to that stage. Every project is one revolution of this loop.</p>
+  </div>
+
+  <div class="cycle-wrap">
+    <svg class="cycle-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f49ec2"/>
+          <stop offset="1" stop-color="#e85a9b"/>
+        </linearGradient>
+        <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset="1" stop-color="#fde6ee"/>
+        </linearGradient>
+      </defs>
+      <circle cx="210" cy="210" r="170" fill="none" stroke="url(#ring)" stroke-width="3" stroke-dasharray="6 8"/>
+      <g font-family="Cormorant Garamond, serif" font-size="18" fill="#4a1f3a" text-anchor="middle">
+        <g data-petal="stage-1" transform="translate(210,40)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Ask</text>
+          <text y="18" font-size="11" fill="#6f2c54">define the question</text>
+        </g>
+        <g data-petal="stage-2" transform="translate(357,125)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Collect</text>
+          <text y="18" font-size="11" fill="#6f2c54">pull the data</text>
+        </g>
+        <g data-petal="stage-3" transform="translate(357,295)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Clean</text>
+          <text y="18" font-size="11" fill="#6f2c54">fix &amp; shape</text>
+        </g>
+        <g data-petal="stage-5" transform="translate(210,380)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Explore</text>
+          <text y="18" font-size="11" fill="#6f2c54">find signal</text>
+        </g>
+        <g data-petal="stage-8" transform="translate(63,295)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Model</text>
+          <text y="18" font-size="11" fill="#6f2c54">predict / test</text>
+        </g>
+        <g data-petal="stage-9" transform="translate(63,125)">
+          <circle r="44" fill="url(#petal)" stroke="#f49ec2" stroke-width="2"/>
+          <text y="-2">Tell</text>
+          <text y="18" font-size="11" fill="#6f2c54">recommend</text>
+        </g>
+        <g transform="translate(210,210)">
+          <circle r="54" fill="#e85a9b"/>
+          <text y="-2" fill="white" font-family="Dancing Script, cursive" font-size="22">decide</text>
+          <text y="20" fill="#ffe2ee" font-size="11">then ask again</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cycle-text">
+      <h3>One question. One revolution.</h3>
+      <p>The amateur's mistake is to start from <i>data</i>. The analyst starts from a <b>question</b>, finds the smallest dataset that can answer it, and ends with a <b>recommendation</b> — not a chart.</p>
+      <ol>
+        <li><b>Ask</b> — write the question on one line</li>
+        <li><b>Collect</b> — gather the minimum needed</li>
+        <li><b>Clean</b> — make it trustworthy</li>
+        <li><b>Explore</b> — let the data surprise you</li>
+        <li><b>Model</b> — formalise what you saw</li>
+        <li><b>Tell</b> — recommend a next action</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- TOOLBOX + KAGGLE PACK -->
+  <div class="section-head">
+    <span class="num">04</span>
+    <h2>Your Toolbox &amp; Starter Pack</h2>
+    <p>One open-source tool. One open dataset library. Infinite practice.</p>
+  </div>
+
+  <div class="two">
+
+    <div class="panel knime">
+      <h3>KNIME — your no-code analytics workbench</h3>
+      <div class="sub">drag, drop, learn, repeat</div>
+      <div class="nodelist">
+        <div>
+          <b>I/O</b>
+          <span data-tip="Reads CSV files with auto-typing.">CSV Reader</span> / <span data-tip="Reads Excel .xlsx workbooks.">Excel Reader</span><br/>
+          <span data-tip="Reads JSON into hierarchical tables.">JSON</span> / <span data-tip="Columnar binary format, fast.">Parquet Reader</span><br/>
+          <span data-tip="Open JDBC connection to a database.">DB Connector</span> + <span data-tip="Run SQL, pull result as a KNIME table.">Query Reader</span><br/>
+          <span data-tip="Fire HTTP GET against a REST endpoint.">GET Request</span> (REST)
+        </div>
+        <div>
+          <b>Wrangle</b>
+          <span data-tip="Fill or remove missing values per column.">Missing Value</span> · <span data-tip="IF/THEN expressions for new columns.">Rule Engine</span><br/>
+          <span data-tip="Expression-based string transforms.">String Manipulation</span><br/>
+          <span data-tip="Aggregate rows by group.">GroupBy</span> · <span data-tip="Long-to-wide reshape.">Pivoting</span> · <span data-tip="Combine tables on matching keys.">Joiner</span><br/>
+          <span data-tip="Remove exact-duplicate rows.">Duplicate Row Filter</span>
+        </div>
+        <div>
+          <b>Explore &amp; Visualise</b>
+          <span data-tip="Interactive auto-EDA table view.">Data Explorer</span> · <span data-tip="Descriptive stats per column.">Statistics</span><br/>
+          <span data-tip="Distribution chart.">Histogram</span> · <span data-tip="Five-number summary chart.">Box Plot</span><br/>
+          <span data-tip="X vs Y dot chart.">Scatter</span> · <span data-tip="Colour-intensity matrix.">Heatmap</span> · <span data-tip="Radial hierarchy chart.">Sunburst</span><br/>
+          <span data-tip="Small-multiple chart grid.">Tile View</span> · <span data-tip="Word cloud sized by frequency.">Tag Cloud</span>
+        </div>
+        <div>
+          <b>Model &amp; Evaluate</b>
+          <span data-tip="Split into train and test sets.">Partitioning</span> · <span data-tip="K-fold cross-validation.">X-Partitioner</span><br/>
+          <span data-tip="Single decision tree.">Decision Tree</span> · <span data-tip="Ensemble of trees with averaging.">Random Forest</span><br/>
+          <span data-tip="Predict a number with a line.">Linear</span> / <span data-tip="Predict a class probability with a logistic curve.">Logistic Regression</span><br/>
+          <span data-tip="Confusion matrix + accuracy.">Scorer</span> · <span data-tip="True-positive rate vs false-positive rate chart.">ROC Curve</span>
+        </div>
+        <div>
+          <b>Deliver</b>
+          <span data-tip="Drag-and-drop report builder (BIRT).">Report Designer</span><br/>
+          <span data-tip="Reusable parameter-driven sub-workflows.">Components</span> · <span data-tip="Expose a workflow as a REST endpoint.">Workflow Service</span><br/>
+          <span data-tip="Email with optional attachments.">Send Email</span><br/>
+          <span data-tip="Export to Tableau .hyper.">Tableau Writer</span> / <span data-tip="Push into a Power BI dataset.">Power BI Writer</span>
+        </div>
+        <div>
+          <b>Habits</b>
+          Annotate every workflow<br/>
+          Wrap reusable logic as Components<br/>
+          Publish to KNIME Hub<br/>
+          Read others' workflows weekly
+        </div>
+      </div>
+    </div>
+
+    <div class="panel kaggle">
+      <h3>Kaggle — your problem gym</h3>
+      <div class="sub">pick one, finish it, publish it</div>
+      <div class="kpack">
+        <a href="https://www.kaggle.com/c/titanic" target="_blank" rel="noopener" data-tip="The community's hello-world. Tiny clean dataset, full ML pipeline.">
+          <span><span class="t">Titanic</span><br/><span class="d">your hello-world classification</span></span>
+          <span class="tag">stage 1</span>
+        </a>
+        <a href="https://www.kaggle.com/datasets/unsdsn/world-happiness" target="_blank" rel="noopener" data-tip="Annual UN happiness scores. One CSV per year — practice joins.">
+          <span><span class="t">World Happiness Report</span><br/><span class="d">join multi-year CSVs</span></span>
+          <span class="tag">stage 2</span>
+        </a>
+        <a href="https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data" target="_blank" rel="noopener" data-tip="~50k listings with messy prices, host names, neighbourhoods.">
+          <span><span class="t">NYC Airbnb Open Data</span><br/><span class="d">messy real-world cleaning</span></span>
+          <span class="tag">stage 3</span>
+        </a>
+        <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams" target="_blank" rel="noopener" data-tip="1000 students, math/reading/writing + demographics. Perfect t-test practice.">
+          <span><span class="t">Student Performance in Exams</span><br/><span class="d">hypothesis tests on grades</span></span>
+          <span class="tag">stage 4</span>
+        </a>
+        <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset" target="_blank" rel="noopener" data-tip="~114k Spotify tracks with audio features. EDA + clustering gym.">
+          <span><span class="t">Spotify Tracks Dataset</span><br/><span class="d">EDA on audio features</span></span>
+          <span class="tag">stage 5</span>
+        </a>
+        <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows" target="_blank" rel="noopener" data-tip="~8800 Netflix titles. Tiny but tells a great story over time.">
+          <span><span class="t">Netflix Movies &amp; TV Shows</span><br/><span class="d">build a one-page dashboard</span></span>
+          <span class="tag">stage 6</span>
+        </a>
+        <a href="https://mystery.knightlab.com/" target="_blank" rel="noopener" data-tip="A free SQL detective story by Knight Lab. Learn JOINs by solving a crime.">
+          <span><span class="t">SQL Murder Mystery</span><br/><span class="d">SQL practice as a whodunit</span></span>
+          <span class="tag">stage 7</span>
+        </a>
+        <a href="https://www.kaggle.com/c/house-prices-advanced-regression-techniques" target="_blank" rel="noopener" data-tip="79 features, 1460 homes, predict the price. Open-ended regression contest.">
+          <span><span class="t">House Prices — Regression</span><br/><span class="d">your first leaderboard</span></span>
+          <span class="tag">stage 8</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM-SOLVING FRAMEWORK -->
+  <div class="section-head">
+    <span class="num">05</span>
+    <h2>Problem-Solving Framework</h2>
+    <p>Before opening KNIME, fill in these five boxes on paper.</p>
+  </div>
+
+  <div class="framework">
+    <h3>Five questions before you open the laptop</h3>
+    <div class="lead">~ analyst's pre-flight checklist ~</div>
+    <div class="grid5">
+      <div class="ftile" data-tip="If no human will decide anything from this, you're producing decoration, not analysis.">
+        <b>Who</b><span>who decides based on this?</span>
+      </div>
+      <div class="ftile" data-tip="What is the lever they could pull? Pricing? Marketing spend? Staffing? Name it concretely.">
+        <b>What</b><span>what action could change?</span>
+      </div>
+      <div class="ftile" data-tip="Stale insight = no insight. Deadline shapes scope — better a rough answer in time than perfect after.">
+        <b>When</b><span>by when must we know?</span>
+      </div>
+      <div class="ftile" data-tip="A 70% directional answer often beats a 95% precise one that arrives too late. Set the bar honestly.">
+        <b>How good</b><span>what accuracy is enough?</span>
+      </div>
+      <div class="ftile" data-tip="If a wrong answer would still ship the same decision, you don't need an analyst — you need a coin.">
+        <b>So what</b><span>what's the worst outcome of being wrong?</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANTRA -->
+  <div class="mantra">
+    <p class="quote">The goal of an analyst is not to produce charts.<br/>It is to change a decision.</p>
+    <div class="sig">~ now go build something tiny, today ~</div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- floating dock -->
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="stages/01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations &amp; Mindset">1</a>
+  <a href="stages/02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection &amp; Sourcing">2</a>
+  <a href="stages/03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning &amp; Preparation">3</a>
+  <a href="stages/04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics &amp; Probability">4</a>
+  <a href="stages/05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · Exploratory Data Analysis">5</a>
+  <a href="stages/06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization &amp; Storytelling">6</a>
+  <a href="stages/07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL &amp; Databases">7</a>
+  <a href="stages/08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Predictive Modelling">8</a>
+  <a href="stages/09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication &amp; Reporting">9</a>
+  <a href="stages/10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain &amp; Soft Skills">10</a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

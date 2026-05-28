@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 8 · Predictive Modelling — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 8 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 8 · predict the future ~</div>
+    <h1>Predictive <em>Modelling</em></h1>
+    <p class="lead">An analyst doesn't need to invent algorithms — they need to <i>choose</i> them and <i>evaluate</i> them honestly. KNIME makes the dragging easy. The thinking is still on you.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li><span data-tip="Supervised = labels are given. Unsupervised = no labels, only structure.">supervised vs unsupervised</span> learning</li>
+        <li><span data-tip="Classification predicts a category. Regression predicts a number. Clustering finds groups.">classification, regression &amp; clustering</span></li>
+        <li><span data-tip="Train on one portion, test on another. The model never sees the test set during training.">train/test split</span> &amp; <span data-tip="Train K times on K different splits, average the score. More robust.">K-fold cross-validation</span></li>
+        <li><span data-tip="Memorising the training data instead of learning the pattern. Test performance crashes.">overfitting</span> and the <span data-tip="Simple models underfit (high bias). Complex models overfit (high variance). Goal: find the sweet spot.">bias-variance tradeoff</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>Models are <i>bets</i>. Every model says "based on the past, here's what I think will happen next." Your job is not to build the fanciest model. Your job is to choose the simplest model that wins the bet — and to know when the bet is bad.</p>
+    <p>Most analysts never need deep learning. A clean dataset + logistic regression or random forest will solve 80% of business problems. Stay in that 80%.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>The three problem types</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Classification</h5><p>Predict a category. Will this customer churn? Is this email spam? Output is a class label + probability.</p></div>
+      <div class="concept"><h5>Regression</h5><p>Predict a number. What will this house sell for? How many units will we ship in Q4? Output is a continuous value.</p></div>
+      <div class="concept"><h5>Clustering</h5><p>Find groups in unlabelled data. Customer segments, anomalous transactions. No "right answer" — judge by interpretability.</p></div>
+      <div class="concept"><h5>Forecasting</h5><p>Special case of regression with a time index. ARIMA, Prophet, exponential smoothing. KNIME has <code>Time Series</code> nodes for this.</p></div>
+    </div>
+
+    <h4>Evaluation metrics</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Accuracy</h5><p>% correct. Misleading on imbalanced classes — predicting "no fraud" gives 99% accuracy on a 1% fraud dataset.</p></div>
+      <div class="concept"><h5>Precision &amp; Recall</h5><p><span data-tip="Of those you predicted positive, how many were truly positive?">Precision</span> = TP / (TP + FP). <span data-tip="Of those that were truly positive, how many did you catch?">Recall</span> = TP / (TP + FN). Trade-off — usually you can't max both.</p></div>
+      <div class="concept"><h5>F1 score</h5><p>Harmonic mean of precision and recall. Single number for imbalanced classification.</p></div>
+      <div class="concept"><h5>ROC-AUC</h5><p>How well the model <i>ranks</i> positives above negatives. 0.5 = coin flip, 1.0 = perfect. Threshold-independent.</p></div>
+      <div class="concept"><h5>RMSE / MAE</h5><p>Regression error. <span data-tip="Root Mean Squared Error — penalises big mistakes more.">RMSE</span> for outlier-sensitive contexts, <span data-tip="Mean Absolute Error — easier to interpret, robust.">MAE</span> for robust ones.</p></div>
+      <div class="concept"><h5>R²</h5><p>Fraction of variance the model explains. 0 = no better than mean, 1 = perfect. Can be negative on test sets — the model is worse than guessing the mean.</p></div>
+    </div>
+
+    <h4>Avoiding the classic traps</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Data leakage</h5><p>Information from the test set sneaks into training. e.g. you computed a mean on the whole dataset, then split. Always split first.</p></div>
+      <div class="concept"><h5>Overfitting</h5><p>Train accuracy soars; test accuracy crashes. Symptom: gap between the two. Cure: simpler model or more data.</p></div>
+      <div class="concept"><h5>Class imbalance</h5><p>Fraud, churn, conversion — most events are rare. Use stratified sampling, class weights, or SMOTE.</p></div>
+      <div class="concept"><h5>Target leakage</h5><p>A feature includes the target by accident. e.g. "settled date" leaks the answer in a default-prediction model.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · the ML pipeline</h3>
+    <div class="sub">~ split, learn, predict, score ~</div>
+    <svg class="wf-svg" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 130 110 L 170 110" marker-end="url(#ar8)"/>
+        <path d="M 290 90  Q 320 60  360 60"  marker-end="url(#ar8)"/>
+        <path d="M 290 130 Q 320 170 510 170" marker-end="url(#ar8)"/>
+        <path d="M 480 60  L 510 130"  marker-end="url(#ar8)"/>
+        <path d="M 630 150 L 670 150" marker-end="url(#ar8)"/>
+        <path d="M 790 150 L 830 150" marker-end="url(#ar8)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads the cleaned, feature-engineered dataset.">
+        <rect x="10" y="80" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="70" y="105" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="70" y="123" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">labelled data</text>
+      </g>
+      <g class="wf-node" data-tip="Splits 70/30 (or stratified) into train and test sets.">
+        <rect x="170" y="80" width="120" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="230" y="105" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Partitioning</text>
+        <text x="230" y="123" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">train / test</text>
+      </g>
+      <g class="wf-node" data-tip="Train a Random Forest on the train partition.">
+        <rect x="360" y="30" width="160" height="60" rx="10" fill="#f3e9ff" stroke="#b89bda" stroke-width="2"/>
+        <text x="440" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#6c2bb5">Random Forest Learner</text>
+        <text x="440" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">fit on train</text>
+      </g>
+      <g class="wf-node" data-tip="Apply the trained model to the test partition.">
+        <rect x="510" y="120" width="120" height="60" rx="10" fill="#f3e9ff" stroke="#b89bda" stroke-width="2"/>
+        <text x="570" y="145" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#6c2bb5">RF Predictor</text>
+        <text x="570" y="163" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">score test rows</text>
+      </g>
+      <g class="wf-node" data-tip="Compare predicted vs actual: confusion matrix, accuracy, F1.">
+        <rect x="670" y="120" width="120" height="60" rx="10" fill="#c8e7d4" stroke="#6bbd8a" stroke-width="2"/>
+        <text x="730" y="145" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#1f6a3a">Scorer</text>
+        <text x="730" y="163" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">accuracy / F1</text>
+      </g>
+      <g class="wf-node" data-tip="Plot Receiver Operating Characteristic curve and compute AUC.">
+        <rect x="830" y="120" width="60" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="860" y="145" text-anchor="middle" font-family="Quicksand" font-size="11" font-weight="700" fill="#0b6c9d">ROC</text>
+        <text x="860" y="163" text-anchor="middle" font-family="Quicksand" font-size="9" fill="#6f2c54">AUC</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+      <span><i style="background:#f3e9ff;border:1px solid #b89bda"></i> Modelling</span>
+      <span><i style="background:#c8e7d4;border:1px solid #6bbd8a"></i> Evaluation</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · House Prices Regression</h3>
+    <div class="sub">~ your first leaderboard ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>1460 homes in Ames, Iowa, with 79 features: lot size, year built, basement quality, kitchen finish, neighbourhood, sale price. The classic open-ended Kaggle competition. <a href="https://www.kaggle.com/c/house-prices-advanced-regression-techniques" target="_blank" rel="noopener">Enter on Kaggle</a>.</p>
+        <h4>The decision</h4>
+        <p>A realtor's analytics team needs a price model interpretable enough to defend to clients <i>and</i> accurate enough to beat their gut.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Read <code>train.csv</code>. Profile with <code>Statistics</code> and <code>Data Explorer</code>.</li>
+          <li>Handle missings: zero for "no basement," median for numerics, mode for categoricals.</li>
+          <li>One-hot-encode categorical columns with <code>One to Many</code>.</li>
+          <li>Partition 80/20. Train a <code>Random Forest Learner</code>.</li>
+          <li>Predict on the held-out 20%. Compute RMSE on <code>log(price)</code>.</li>
+          <li>Use <code>Random Forest Statistics</code> to extract feature importance and write the top 10.</li>
+          <li>Submit to Kaggle. Note the gap between your local RMSE and the leaderboard one.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A KNIME workflow + a one-page model card: which features dominate, what's the RMSE on hold-out, and what would a v2 change?
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s8-a"><label>I can identify a problem as classification, regression, or clustering.</label></li>
+      <li><input type="checkbox" data-cid="s8-b"><label>I always partition before computing any feature statistics.</label></li>
+      <li><input type="checkbox" data-cid="s8-c"><label>I can read a confusion matrix and a ROC curve.</label></li>
+      <li><input type="checkbox" data-cid="s8-d"><label>I pick the right metric for the class balance (F1 over accuracy when imbalanced).</label></li>
+      <li><input type="checkbox" data-cid="s8-e"><label>I can extract and rank feature importances from a tree model.</label></li>
+      <li><input type="checkbox" data-cid="s8-f"><label>I have submitted at least one prediction to House Prices.</label></li>
+      <li><input type="checkbox" data-cid="s8-g"><label>I can explain overfitting and detect it by comparing train vs test scores.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the modelling hall of shame ~</div>
+    <ul>
+      <li><b>Training on test data.</b> Splits must happen before any imputation, scaling, or encoding. Otherwise you leak.</li>
+      <li><b>Optimising the wrong metric.</b> Maximising accuracy on a 1%-fraud dataset gives you a model that always predicts "no fraud."</li>
+      <li><b>Leaderboard chasing.</b> Public leaderboard ≠ private leaderboard. Trust cross-validation more.</li>
+      <li><b>Ignoring feature importance.</b> If your top feature is "id" or "row number," you have a leakage problem.</li>
+      <li><b>Deep learning by reflex.</b> A linear model often beats a CNN on tabular data and is 100× cheaper to ship.</li>
+      <li><b>Not having a baseline.</b> Always compare to "predict the mean" or "predict the majority class." If your fancy model doesn't beat it, something is wrong.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="07-sql.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">SQL &amp; Databases</span>
+    </a>
+    <a href="09-communication.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Communication &amp; Reporting</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     class="current" data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

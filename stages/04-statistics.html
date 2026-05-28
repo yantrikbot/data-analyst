@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 4 · Statistics &amp; Probability — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 4 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 4 · the maths under the hood ~</div>
+    <h1>Statistics &amp; <em>Probability</em></h1>
+    <p class="lead">Statistics is the analyst's grammar. Without it, you're guessing in fancy fonts. Learn just enough to tell signal from noise — and to know when not to trust your own eyes.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li>descriptive statistics: <span data-tip="Mean (average), median (middle), mode (most common), variance (spread squared), standard deviation (typical distance from mean).">central tendency &amp; spread</span></li>
+        <li>distributions: <span data-tip="The bell curve. Symmetric around the mean. Most natural measurements follow it roughly.">normal</span>, <span data-tip="Counts of successes in N trials. e.g. heads in 10 flips.">binomial</span>, <span data-tip="Counts of rare events per unit time. e.g. customer arrivals per hour.">Poisson</span></li>
+        <li><span data-tip="State the null (H0), pick a test, compute p-value, compare to threshold, report effect size.">hypothesis testing</span> &amp; <span data-tip="The probability of seeing data this extreme if H0 were true.">p-values</span></li>
+        <li><span data-tip="The magnitude of the difference, independent of sample size. Cohen's d for means.">effect size</span> &amp; the <span data-tip="Sample means tend toward a normal distribution as the sample size grows, regardless of the original distribution.">central limit theorem</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>Without statistics, a chart that "looks like a trend" can convince a whole executive team to bet a quarter on noise. With statistics, you can say <i>how likely</i> that trend is to be real — and how big it actually is.</p>
+    <p>You don't need to derive theorems. You need to <b>choose the right test</b> and <b>read its output honestly</b>. That's the working analyst's job.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>Describing a column</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Central tendency</h5><p>Mean is the arithmetic average. Median is the middle value (robust to skew). Mode is the most common. Always report median for skewed data like prices or salaries.</p></div>
+      <div class="concept"><h5>Spread</h5><p>Variance is the average squared distance from the mean. Standard deviation is its square root (back to original units). <span data-tip="68% of normal data is within 1 std, 95% within 2, 99.7% within 3.">Rule of 68-95-99.7.</span></p></div>
+      <div class="concept"><h5>Shape</h5><p><span data-tip="Asymmetry. Positive skew = long right tail.">Skewness</span> and <span data-tip="Tailedness. High kurtosis = more extreme outliers.">kurtosis</span> tell you whether to trust the mean at all.</p></div>
+      <div class="concept"><h5>Quantiles</h5><p>The 25th, 50th, 75th percentiles split your data into quarters. The basis of the box plot and the IQR rule.</p></div>
+    </div>
+
+    <h4>Inferring from a sample</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Sampling distribution</h5><p>If you draw many samples, their means form a (roughly normal) distribution. That's the CLT in one sentence. It justifies almost every test you'll run.</p></div>
+      <div class="concept"><h5>Confidence interval</h5><p>"The true mean is between X and Y, with 95% confidence." Not "95% chance the mean is in there" — that's a subtle but important distinction.</p></div>
+      <div class="concept"><h5>p-value</h5><p>The probability of seeing data this extreme if the null were true. Small p = surprising under H0. <i>Not</i> the probability that H0 is true.</p></div>
+      <div class="concept"><h5>Effect size</h5><p>p tells you "is it real?" Effect size tells you "is it big?" A statistically significant 0.1% lift might not be worth shipping.</p></div>
+    </div>
+
+    <h4>Which test, when?</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>t-test</h5><p>Two groups, numeric outcome. e.g. does the drug change blood pressure?</p></div>
+      <div class="concept"><h5>ANOVA</h5><p>Three or more groups, numeric outcome. e.g. do three landing pages produce different signup rates?</p></div>
+      <div class="concept"><h5>Chi-square</h5><p>Two categorical columns. e.g. is gender related to product preference?</p></div>
+      <div class="concept"><h5>Pearson correlation</h5><p>Two numeric columns, linear relationship. Returns r ∈ [−1, 1]. <span data-tip="Even an r of 0.95 doesn't mean one causes the other.">Correlation ≠ causation</span>.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · the testing fan-out</h3>
+    <div class="sub">~ one source, many lenses ~</div>
+    <svg class="wf-svg" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 140 Q 220 60  260 60"  marker-end="url(#ar4)"/>
+        <path d="M 150 140 L 260 140"  marker-end="url(#ar4)"/>
+        <path d="M 150 140 Q 220 220 260 220" marker-end="url(#ar4)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads the cleaned dataset from disk.">
+        <rect x="30" y="110" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">clean input</text>
+      </g>
+      <g class="wf-node" data-tip="Per-column summary stats: mean, median, std, min/max, quartiles.">
+        <rect x="270" y="30" width="160" height="60" rx="10" fill="#c8e7d4" stroke="#6bbd8a" stroke-width="2"/>
+        <text x="350" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#1f6a3a">Statistics</text>
+        <text x="350" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">describe everything</text>
+      </g>
+      <g class="wf-node" data-tip="Compares two group means — Student's or Welch's t-test.">
+        <rect x="270" y="110" width="160" height="60" rx="10" fill="#c8e7d4" stroke="#6bbd8a" stroke-width="2"/>
+        <text x="350" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#1f6a3a">Independent t-test</text>
+        <text x="350" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">two groups, one number</text>
+      </g>
+      <g class="wf-node" data-tip="Pearson correlation matrix across all numeric columns.">
+        <rect x="270" y="190" width="160" height="60" rx="10" fill="#c8e7d4" stroke="#6bbd8a" stroke-width="2"/>
+        <text x="350" y="215" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#1f6a3a">Linear Correlation</text>
+        <text x="350" y="233" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">numeric × numeric</text>
+      </g>
+      <g class="wf-node" data-tip="Render results as an interactive table with sortable columns.">
+        <rect x="510" y="110" width="160" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="590" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Table View</text>
+        <text x="590" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">read p-values &amp; effect</text>
+      </g>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 430 60  L 510 130" marker-end="url(#ar4)"/>
+        <path d="M 430 140 L 510 140" marker-end="url(#ar4)"/>
+        <path d="M 430 220 L 510 150" marker-end="url(#ar4)"/>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#c8e7d4;border:1px solid #6bbd8a"></i> Statistics</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · Student Performance — does prep work?</h3>
+    <div class="sub">~ the classic A / B question ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>1000 students with math, reading, writing scores plus gender, race, parental education, lunch type, and a binary <code>test_preparation_course</code>. <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams" target="_blank" rel="noopener">Get it on Kaggle</a>.</p>
+        <h4>The decision</h4>
+        <p>You're advising a school district on whether to fund the test-prep programme for next year. Statistical evidence required.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Profile every score column with <code>Statistics</code> — note skew and means.</li>
+          <li>State the <b>null hypothesis</b>: <i>prep course has no effect on math score</i>.</li>
+          <li>Run <code>Independent groups t-test</code> with prep as the grouping column.</li>
+          <li>Report the p-value <b>and</b> the mean difference (effect size).</li>
+          <li>Repeat for reading and writing — but adjust for <span data-tip="Bonferroni correction: divide alpha by the number of tests. Three tests at 5% → require p &lt; 0.0167 each.">multiple comparisons</span>.</li>
+          <li>Cross-check with <code>Crosstab</code> on lunch × prep — is there a confounding effect?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A one-page memo: H0, test used, p-value, effect size, confounders considered, and your recommendation in <i>one sentence</i>.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s4-a"><label>I can explain mean vs median and when each is appropriate.</label></li>
+      <li><input type="checkbox" data-cid="s4-b"><label>I can state a null hypothesis in one sentence.</label></li>
+      <li><input type="checkbox" data-cid="s4-c"><label>I can choose between t-test, ANOVA, chi-square, and correlation based on column types.</label></li>
+      <li><input type="checkbox" data-cid="s4-d"><label>I can read a p-value and report effect size alongside it.</label></li>
+      <li><input type="checkbox" data-cid="s4-e"><label>I can explain why correlation ≠ causation with a concrete example.</label></li>
+      <li><input type="checkbox" data-cid="s4-f"><label>I correct for multiple comparisons when running 3+ tests.</label></li>
+      <li><input type="checkbox" data-cid="s4-g"><label>I have written the prep-course memo with a one-sentence recommendation.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the statistical hall of shame ~</div>
+    <ul>
+      <li><b>p-hacking.</b> Slicing the data until something becomes "significant". If you run 20 tests at 5%, one will pop by chance.</li>
+      <li><b>Reporting p without effect.</b> "p &lt; 0.001" sounds amazing but might describe a 0.1% improvement. Always report the size of the difference.</li>
+      <li><b>Multiple comparisons without correction.</b> Use Bonferroni, Holm, or FDR. Or pre-register your one test.</li>
+      <li><b>Treating correlation as causation.</b> Ice cream sales and drowning rates both rise in summer. Heat is the confounder.</li>
+      <li><b>Confusing CI with predictive interval.</b> A 95% CI for the <i>mean</i> is much narrower than the range of individual values.</li>
+      <li><b>Assuming normality.</b> Many tests need it. Always run a quick histogram before t-testing skewed data.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="03-cleaning.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Data Cleaning &amp; Preparation</span>
+    </a>
+    <a href="05-eda.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Exploratory Data Analysis</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    class="current" data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

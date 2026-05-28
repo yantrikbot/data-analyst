@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 7 · SQL &amp; Databases — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 7 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 7 · talk to databases ~</div>
+    <h1>SQL &amp; <em>Databases</em></h1>
+    <p class="lead">SQL is the lingua franca of data. Even in no-code KNIME you'll write SQL inside <code>DB Query</code> nodes — it's unavoidable, and a superpower. Master the eight core clauses and you'll be productive everywhere.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li><code>SELECT · WHERE · GROUP BY · HAVING · ORDER BY · LIMIT</code></li>
+        <li><span data-tip="Combines rows from two tables. INNER (matches only), LEFT (all from left + matches), RIGHT, FULL.">joins</span> (inner, left, right, full)</li>
+        <li><span data-tip="Functions that operate over a moving window of rows. ROW_NUMBER, RANK, LAG, LEAD, SUM OVER.">window functions</span> &amp; <span data-tip="Common Table Expressions. Defined with WITH. Like a named subquery.">CTEs</span></li>
+        <li>thinking about <span data-tip="Data structures that speed up lookups. Trade write speed for read speed.">indexes</span> and <span data-tip="The strategy the DB engine chooses to execute your query. Use EXPLAIN to see it.">query plans</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>Data lives in databases. Every BI tool, every Python library, every KNIME workflow eventually translates your intent into SQL. Skip SQL and you stay shallow.</p>
+    <p>The good news: 95% of analyst SQL is six clauses, a handful of joins, and a few window functions. You don't need to write stored procedures. You need to read and write clean, correct queries.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>The six clauses you'll use every day</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5><code>SELECT</code></h5><p>Choose columns. Avoid <code>SELECT *</code> in production — it's a contract you didn't write.</p></div>
+      <div class="concept"><h5><code>WHERE</code></h5><p>Filter rows before grouping. The most performance-sensitive clause — push it down as far as possible.</p></div>
+      <div class="concept"><h5><code>GROUP BY</code></h5><p>Aggregate to one row per group. Pair with <code>SUM</code>, <code>COUNT</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</p></div>
+      <div class="concept"><h5><code>HAVING</code></h5><p>Filter groups <i>after</i> aggregation. e.g. "regions with more than 100 orders."</p></div>
+      <div class="concept"><h5><code>ORDER BY</code></h5><p>Sort. Usually only on the final output — sorting intermediate steps is expensive.</p></div>
+      <div class="concept"><h5><code>LIMIT</code></h5><p>Cap the result set. Use during exploration to avoid pulling millions of rows.</p></div>
+    </div>
+
+    <h4>Joins — combining tables</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5><code>INNER JOIN</code></h5><p>Only rows that match in both tables. The default. Risky if you forget rows that should appear.</p></div>
+      <div class="concept"><h5><code>LEFT JOIN</code></h5><p>All rows from the left table, matching rows from the right (NULL where missing). The "keep everything from A" pattern.</p></div>
+      <div class="concept"><h5><code>RIGHT JOIN</code></h5><p>Mirror of left. Rare in practice — most analysts just flip the table order and use LEFT.</p></div>
+      <div class="concept"><h5><code>FULL OUTER</code></h5><p>Everything from both sides. Use for diffing two snapshots.</p></div>
+    </div>
+
+    <h4>Window functions — the analyst's secret weapon</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5><code>ROW_NUMBER()</code></h5><p>Stable rank within a partition. <code>OVER (PARTITION BY customer ORDER BY date)</code> gives you "purchase number for this customer."</p></div>
+      <div class="concept"><h5><code>RANK / DENSE_RANK</code></h5><p>Ranking with tie handling. RANK skips numbers after ties; DENSE_RANK doesn't.</p></div>
+      <div class="concept"><h5><code>LAG / LEAD</code></h5><p>Previous / next row in the partition. The cleanest way to compute day-over-day deltas.</p></div>
+      <div class="concept"><h5><code>SUM() OVER</code></h5><p>Running totals without a self-join. Cumulative revenue, rolling averages.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · DB chain</h3>
+    <div class="sub">~ connect, query, visualise ~</div>
+    <svg class="wf-svg" viewBox="0 0 800 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 80 L 190 80" marker-end="url(#ar7)"/>
+        <path d="M 330 80 L 370 80" marker-end="url(#ar7)"/>
+        <path d="M 510 80 L 550 80" marker-end="url(#ar7)"/>
+        <path d="M 690 80 L 730 80" marker-end="url(#ar7)"/>
+      </g>
+      <g class="wf-node" data-tip="Establish a JDBC connection to the database. Configure once, reuse downstream.">
+        <rect x="30" y="50" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">DB Connector</text>
+        <text x="90" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">JDBC handshake</text>
+      </g>
+      <g class="wf-node" data-tip="Browse the connected DB and pick a table to act as the input.">
+        <rect x="190" y="50" width="140" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="260" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">DB Table Selector</text>
+        <text x="260" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">pick the base table</text>
+      </g>
+      <g class="wf-node" data-tip="Write SQL — joins, aggregations, window functions. Executes server-side.">
+        <rect x="370" y="50" width="140" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="440" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">DB Query Reader</text>
+        <text x="440" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">SELECT … JOIN … GROUP BY</text>
+      </g>
+      <g class="wf-node" data-tip="Convert the DB result into a KNIME table for in-memory work.">
+        <rect x="550" y="50" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="620" y="75" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">DB to Table</text>
+        <text x="620" y="93" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">pull into KNIME</text>
+      </g>
+      <g class="wf-node" data-tip="Visualise the result.">
+        <rect x="730" y="50" width="60" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="760" y="75" text-anchor="middle" font-family="Quicksand" font-size="11" font-weight="700" fill="#0b6c9d">Chart</text>
+        <text x="760" y="93" text-anchor="middle" font-family="Quicksand" font-size="9" fill="#6f2c54">tell it</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> DB</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · SQL Murder Mystery</h3>
+    <div class="sub">~ solve a crime with JOINs ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>Knight Lab's free interactive SQL detective story. A SQLite database of crime scenes, witnesses, suspects, GPS records, and gym check-ins. Find the murderer. <a href="https://mystery.knightlab.com/" target="_blank" rel="noopener">Play it here</a>.</p>
+        <h4>The decision</h4>
+        <p>Identify the perpetrator with a chain of SQL queries — each justified by a piece of evidence in the database.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Connect KNIME to the downloaded SQLite file via <code>DB Connector</code>.</li>
+          <li>Inspect the schema with <code>DB Table Selector</code> for every table.</li>
+          <li>Build the case query-by-query, each one annotated as evidence.</li>
+          <li>Use a <code>JOIN</code> chain to combine witnesses, GPS logs, and gym records.</li>
+          <li>Use a <code>WINDOW</code> function to rank suspects by interview count.</li>
+          <li>Close the case with one final query returning the perpetrator's name.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A KNIME workflow with one <code>DB Query Reader</code> per piece of evidence, annotated to read like a detective's notebook.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s7-a"><label>I can write a <code>SELECT … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT</code> end to end.</label></li>
+      <li><input type="checkbox" data-cid="s7-b"><label>I can choose between INNER and LEFT JOIN and explain why.</label></li>
+      <li><input type="checkbox" data-cid="s7-c"><label>I can write a CTE and explain when it beats a subquery.</label></li>
+      <li><input type="checkbox" data-cid="s7-d"><label>I can use <code>ROW_NUMBER()</code> with <code>PARTITION BY</code>.</label></li>
+      <li><input type="checkbox" data-cid="s7-e"><label>I can connect KNIME to SQLite and run a query.</label></li>
+      <li><input type="checkbox" data-cid="s7-f"><label>I have solved the SQL Murder Mystery from start to finish.</label></li>
+      <li><input type="checkbox" data-cid="s7-g"><label>I never write <code>SELECT *</code> in a query I'll ship.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the SQL hall of shame ~</div>
+    <ul>
+      <li><b><code>SELECT *</code> in production.</b> Adds a new column upstream → your downstream report breaks silently.</li>
+      <li><b>Cartesian explosion.</b> Forgetting the join condition multiplies rows. Always <code>JOIN … ON</code>.</li>
+      <li><b>Inner join when you meant left.</b> Silently drops rows that should have been there. Always check counts before and after a join.</li>
+      <li><b><code>WHERE</code> on aggregated columns.</b> Use <code>HAVING</code> after a <code>GROUP BY</code>, not <code>WHERE</code>.</li>
+      <li><b>Counting NULLs accidentally.</b> <code>COUNT(*)</code> includes NULLs; <code>COUNT(column)</code> doesn't. Pick deliberately.</li>
+      <li><b>No <code>LIMIT</code> during exploration.</b> Pulls a billion-row table into KNIME and crashes.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="06-visualization.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Visualization &amp; Storytelling</span>
+    </a>
+    <a href="08-modelling.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Predictive Modelling</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           class="current" data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

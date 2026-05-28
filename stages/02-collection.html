@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 2 · Data Collection &amp; Sourcing — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 2 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 2 · where data lives ~</div>
+    <h1>Data Collection &amp; <em>Sourcing</em></h1>
+    <p class="lead">Real data lives in messy places: spreadsheets, databases, REST APIs, even scraped HTML. Before you analyse anything, you must connect to <i>something</i>.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li>reading every common format — CSV, Excel, JSON, Parquet</li>
+        <li>connecting KNIME to a <span data-tip="Java Database Connectivity — the standard interface every relational DB speaks.">JDBC</span> database</li>
+        <li>fetching JSON from a public REST API</li>
+        <li>thinking about <span data-tip="Where did the data come from? Who owns it? When was it produced? What's its retention policy?">provenance</span> and licensing</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>The format of your inputs shapes the shape of your project. A clean CSV is a 30-minute analysis. A flaky REST API is a week-long engineering exercise dressed up as analysis. Knowing what you're walking into is half the battle.</p>
+    <p>Master this stage and you will never again say <i>"I can't analyse this, it's in the wrong format."</i> Every shape of input becomes a problem you've already solved.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>File formats you'll meet</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>CSV / TSV</h5><p>The universal flat file. Comma or tab separated. Mind the encoding (<span data-tip="Universal Coded Character Set — 8-bit. The modern default. Files starting with EF BB BF have a 'BOM'.">UTF-8</span> vs <span data-tip="Latin-1 / Windows-1252 — common in older European Excel exports.">Latin-1</span>) and the quoting rules.</p></div>
+      <div class="concept"><h5>XLSX</h5><p>Excel's modern format. Workbooks have multiple sheets, formulas, formatting. KNIME reads one sheet at a time.</p></div>
+      <div class="concept"><h5>JSON</h5><p>Nested key/value pairs. The lingua franca of web APIs. KNIME flattens nested structures into hierarchical tables.</p></div>
+      <div class="concept"><h5>Parquet</h5><p>Columnar binary. Up to 10× smaller and faster than CSV for big tables. The default of <span data-tip="Distributed data-processing engine. Parquet was originally built for Hadoop / Spark.">data lakes</span>.</p></div>
+    </div>
+
+    <h4>Sources beyond files</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Relational databases</h5><p>Postgres, MySQL, SQL Server, SQLite. Connect via <span data-tip="Java Database Connectivity driver — a .jar that translates KNIME's calls into the DB's protocol.">JDBC driver</span>. Push the heavy joins down to the DB.</p></div>
+      <div class="concept"><h5>REST APIs</h5><p>HTTP <code>GET</code> requests with parameters. Handle <span data-tip="Servers split big result sets across pages — you have to loop with offset / cursor.">pagination</span>, <span data-tip="Server limits how many requests per minute. Respect it or get blocked.">rate limits</span>, and auth (API keys or OAuth).</p></div>
+      <div class="concept"><h5>Web scraping</h5><p>Last resort. Read HTML when no API exists. Always check the site's <code>robots.txt</code> and Terms of Service first.</p></div>
+      <div class="concept"><h5>ETL vs ELT</h5><p><span data-tip="Extract, Transform, Load — clean before loading. The classic warehouse pattern.">ETL</span> transforms in flight. <span data-tip="Extract, Load, Transform — load raw, transform in the warehouse. The modern dbt pattern.">ELT</span> loads raw and transforms in place. Cloud changed the default.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · multi-source ingest</h3>
+    <div class="sub">~ three sources, one merged table ~</div>
+    <svg class="wf-svg" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 60  Q 220 60 260 130" marker-end="url(#ar2)"/>
+        <path d="M 150 140 L 260 140" marker-end="url(#ar2)"/>
+        <path d="M 150 220 Q 220 220 260 150" marker-end="url(#ar2)"/>
+        <path d="M 400 140 L 530 140" marker-end="url(#ar2)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads a .csv from disk with auto-typing.">
+        <rect x="30" y="30" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">2015.csv</text>
+      </g>
+      <g class="wf-node" data-tip="Reads one sheet of an Excel workbook.">
+        <rect x="30" y="110" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">Excel Reader</text>
+        <text x="90" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">2016.xlsx</text>
+      </g>
+      <g class="wf-node" data-tip="Fires an HTTP GET request against a REST endpoint and returns the JSON body.">
+        <rect x="30" y="190" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="215" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">GET Request</text>
+        <text x="90" y="233" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">/api/2017</text>
+      </g>
+      <g class="wf-node" data-tip="Stacks tables vertically by matching column names. Missing columns become null.">
+        <rect x="270" y="110" width="130" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="335" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Concatenate</text>
+        <text x="335" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">union of 3 sources</text>
+      </g>
+      <g class="wf-node" data-tip="Interactive grid view of the merged table.">
+        <rect x="540" y="110" width="130" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="605" y="135" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Table View</text>
+        <text x="605" y="153" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">eyeball the union</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · World Happiness Report</h3>
+    <div class="sub">~ five CSVs, one story ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>UN-sponsored annual happiness rankings, 2015–2019, one CSV per year. Each year has slightly different columns. Download from <a href="https://www.kaggle.com/datasets/unsdsn/world-happiness" target="_blank" rel="noopener">kaggle.com/datasets/unsdsn/world-happiness</a>.</p>
+        <h4>The decision</h4>
+        <p>You're advising a travel magazine. Which countries should the editor profile as <i>"the world's happiness stories"</i> — and which as cautionary tales?</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Read all five CSVs with five <code>CSV Reader</code> nodes.</li>
+          <li>Add a <b>Year</b> column to each before joining.</li>
+          <li>Use <code>Concatenate</code> to union them — match columns by name, not position.</li>
+          <li>Identify columns that differ between years and document why.</li>
+          <li>Find the country with the largest happiness <b>jump</b> and the largest <b>drop</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A single unified table with a <code>Year</code> column + a one-paragraph note on schema differences year-over-year.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s2-a"><label>I can read a CSV with custom delimiters and encoding in KNIME.</label></li>
+      <li><input type="checkbox" data-cid="s2-b"><label>I can pick a specific sheet from an Excel workbook.</label></li>
+      <li><input type="checkbox" data-cid="s2-c"><label>I can fire a REST <code>GET</code> against a public API and parse the response.</label></li>
+      <li><input type="checkbox" data-cid="s2-d"><label>I can connect KNIME to a SQLite database with <code>DB Connector</code>.</label></li>
+      <li><input type="checkbox" data-cid="s2-e"><label>I can <code>Concatenate</code> tables with mismatched columns and explain what happens to the missing cells.</label></li>
+      <li><input type="checkbox" data-cid="s2-f"><label>I have unified all five happiness CSVs into one table.</label></li>
+      <li><input type="checkbox" data-cid="s2-g"><label>I documented the source URL and licence for every dataset I touched.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ avoid these and you're already an engineer ~</div>
+    <ul>
+      <li><b>Trusting the filename.</b> <code>final_v3_REAL.csv</code> is usually the second-most-recent draft. Always check timestamps and rowcounts.</li>
+      <li><b>Ignoring encoding.</b> An <code>é</code> that arrives as <code>Ã©</code> is a UTF-8 / Latin-1 mismatch. Set the encoding explicitly.</li>
+      <li><b>Schema drift.</b> Same dataset, different year — and suddenly <code>price</code> became <code>price_usd</code>. Concatenate breaks silently. Inspect before merging.</li>
+      <li><b>Ignoring licences.</b> Just because data is public doesn't mean you can ship it. Always read the LICENSE file.</li>
+      <li><b>Scraping when an API exists.</b> Always look for an API first. Scrapers break the day the site changes a class name.</li>
+      <li><b>No retry logic on REST.</b> Real networks fail. Wrap your <code>GET Request</code> with a <code>Try / Catch</code> and a back-off.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="01-foundations.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Foundations &amp; Mindset</span>
+    </a>
+    <a href="03-cleaning.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Data Cleaning &amp; Preparation</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    class="current" data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

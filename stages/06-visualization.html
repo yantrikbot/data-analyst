@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 6 · Visualization &amp; Storytelling — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 6 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 6 · make it sing ~</div>
+    <h1>Visualization &amp; <em>Storytelling</em></h1>
+    <p class="lead">Charts are decisions in disguise. Every line, colour, and axis choice nudges the reader toward — or away from — your conclusion. Learn to be deliberate.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li>chart selection by <span data-tip="The reason you're making the chart: compare, distribute, compose, relate, trend.">intent</span></li>
+        <li>visual encodings: <span data-tip="Position is the most precise. Length and angle are next. Area, colour, and shape are weakest.">position &gt; length &gt; angle &gt; area &gt; colour</span></li>
+        <li>accessible colour palettes (colour-blind, print)</li>
+        <li>annotation as narration — the chart that <i>talks</i></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>A chart that nobody understood didn't happen. A chart that misled the reader is worse than no chart at all. Visualization is where your insight either lands or evaporates.</p>
+    <p>The good news: clarity is mostly a checklist. Choose the right chart for the intent, drop the chart-junk, label the punchline. Beautiful comes after correct.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>Pick the chart by intent</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Compare</h5><p>Bar chart for categories. Horizontal if labels are long. Sort by value, not alphabet, unless order has meaning.</p></div>
+      <div class="concept"><h5>Trend</h5><p>Line chart for time. Multi-line for a few series; small multiples once you cross 4.</p></div>
+      <div class="concept"><h5>Distribute</h5><p>Histogram for one variable. Box plot or violin for groups. Show the shape, not just the mean.</p></div>
+      <div class="concept"><h5>Compose</h5><p>Stacked bar for whole-to-parts when the whole varies. Treemap when there are many parts.</p></div>
+      <div class="concept"><h5>Relate</h5><p>Scatter for numeric×numeric. Heatmap for categorical×categorical. Bubble only when you must show three numerics.</p></div>
+      <div class="concept"><h5>Rank</h5><p>Sorted horizontal bars are almost always the right answer. Avoid pie unless you have ≤ 3 slices.</p></div>
+    </div>
+
+    <h4>The clarity checklist</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>One sentence</h5><p>If you can't summarise the chart in one sentence, the chart is doing too much. Split it.</p></div>
+      <div class="concept"><h5>Title is the punchline</h5><p>"Q3 Revenue by Region" is a label. "Northeast outpaced every region by 2×" is a title.</p></div>
+      <div class="concept"><h5>Direct labelling</h5><p>Label series next to the line. Legends force the reader's eye to ping-pong.</p></div>
+      <div class="concept"><h5>Colour with intent</h5><p>Use colour to draw the eye, not to decorate. Grey out the unimportant.</p></div>
+      <div class="concept"><h5>Annotation</h5><p>Mark the inflection point. Call out the outlier. Narrate the chart with text on the chart.</p></div>
+      <div class="concept"><h5>Axes honest</h5><p>Don't truncate the y-axis to fake a trend. Don't use dual axes unless you've earned it.</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · the dashboard component</h3>
+    <div class="sub">~ aggregate, visualise, package ~</div>
+    <svg class="wf-svg" viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 60  L 270 60"  marker-end="url(#ar6)"/>
+        <path d="M 150 200 L 270 200" marker-end="url(#ar6)"/>
+        <path d="M 410 60  L 530 60"  marker-end="url(#ar6)"/>
+        <path d="M 410 200 L 530 200" marker-end="url(#ar6)"/>
+        <path d="M 670 80  Q 720 140 670 180" marker-end="url(#ar6)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads the cleaned dataset.">
+        <rect x="30" y="30" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">titles &amp; metadata</text>
+      </g>
+      <g class="wf-node" data-tip="Reads a second source — e.g. release dates for trend overlay.">
+        <rect x="30" y="170" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="195" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="213" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">release calendar</text>
+      </g>
+      <g class="wf-node" data-tip="Aggregate counts per year + country.">
+        <rect x="270" y="30" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="340" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">GroupBy</text>
+        <text x="340" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">count by year</text>
+      </g>
+      <g class="wf-node" data-tip="Reshape long to wide — genres become columns.">
+        <rect x="270" y="170" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="340" y="195" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">Pivoting</text>
+        <text x="340" y="213" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">genres → columns</text>
+      </g>
+      <g class="wf-node" data-tip="Time trend of catalogue size — the headline chart.">
+        <rect x="530" y="30" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="600" y="55" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Line Plot</text>
+        <text x="600" y="73" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">titles over time</text>
+      </g>
+      <g class="wf-node" data-tip="Genre composition as stacked area.">
+        <rect x="530" y="170" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="600" y="195" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Stacked Area</text>
+        <text x="600" y="213" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">genre mix shift</text>
+      </g>
+      <g class="wf-node" data-tip="Wrap both charts plus a markdown header into one reusable, parameter-driven component.">
+        <rect x="690" y="100" width="120" height="60" rx="10" fill="#f3e9ff" stroke="#b89bda" stroke-width="2"/>
+        <text x="750" y="125" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#6c2bb5">Component</text>
+        <text x="750" y="143" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">dashboard view</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+      <span><i style="background:#f3e9ff;border:1px solid #b89bda"></i> Composition</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · Netflix — one-page dashboard</h3>
+    <div class="sub">~ how has the catalogue shifted? ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>~8800 Netflix titles with release year, country, type, rating, duration, genre. Small but tells a great story over time. <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows" target="_blank" rel="noopener">Get it on Kaggle</a>.</p>
+        <h4>The decision</h4>
+        <p>You're advising a media analyst writing a feature on Netflix's content strategy. They have one page. What three charts make the case?</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Aggregate titles by year and type (movie vs TV).</li>
+          <li><code>Line Plot</code> the two series. Annotate the year TV titles overtook movies.</li>
+          <li>Pivot genres by year. <code>Stacked Area</code> the composition shift.</li>
+          <li>GroupBy country → top 10 → horizontal bar chart, sorted by count.</li>
+          <li>Wrap all three into a single <code>Component</code>. Title each chart with its punchline, not its axes.</li>
+          <li>Export as a static report or share the component on KNIME Hub.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A single-page dashboard component with three charts, each titled with its punchline (not its axes).
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s6-a"><label>I can pick the right chart given the question's intent.</label></li>
+      <li><input type="checkbox" data-cid="s6-b"><label>I always sort categorical bars by value, not alphabet.</label></li>
+      <li><input type="checkbox" data-cid="s6-c"><label>My chart titles are punchlines, not axis labels.</label></li>
+      <li><input type="checkbox" data-cid="s6-d"><label>I direct-label series instead of relying on legends.</label></li>
+      <li><input type="checkbox" data-cid="s6-e"><label>I check my colour palette for colour-blindness and print.</label></li>
+      <li><input type="checkbox" data-cid="s6-f"><label>I have packaged three Netflix charts into a single Component.</label></li>
+      <li><input type="checkbox" data-cid="s6-g"><label>I can defend every visual choice in one sentence each.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the visualization hall of shame ~</div>
+    <ul>
+      <li><b>3D bars / 3D pies.</b> Always lie about magnitude. Never excusable.</li>
+      <li><b>Pie with too many slices.</b> Past 5 wedges the human eye gives up. Use a sorted bar.</li>
+      <li><b>Rainbow colour scales.</b> Not perceptually uniform. Use Viridis, Magma, or any sequential colour-blind-safe scale.</li>
+      <li><b>Truncated y-axis on bar charts.</b> Visual lie. Bar charts must start at zero (line charts may not).</li>
+      <li><b>Dual axes without justification.</b> Hides correlations that aren't there. Use small multiples instead.</li>
+      <li><b>Chart-junk.</b> Drop shadows, gradients, gridline noise. Every pixel that isn't data is a distraction.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="05-eda.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Exploratory Data Analysis</span>
+    </a>
+    <a href="07-sql.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">SQL &amp; Databases</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" class="current" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

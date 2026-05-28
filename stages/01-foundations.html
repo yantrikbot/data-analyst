@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 1 · Foundations &amp; Mindset — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 1 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 1 · orientation ~</div>
+    <h1>Foundations &amp; <em>Mindset</em></h1>
+    <p class="lead">Before tools. Before code. Before charts. The analyst's first job is to understand what data analysis really <i>is</i> — and what it is not.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li>the four <span data-tip="Descriptive (what happened), Diagnostic (why), Predictive (what will happen), Prescriptive (what should we do).">levels of analysis</span></li>
+        <li>the four <span data-tip="Nominal (labels), Ordinal (ranks), Interval (no true zero), Ratio (true zero).">data types</span></li>
+        <li>the <span data-tip="Cross-Industry Standard Process for Data Mining. The 6-phase loop still used everywhere.">CRISP-DM</span> lifecycle</li>
+        <li>how to ask an <i>answerable</i> question</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- WHY -->
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>Most beginners rush to learn Python, Tableau, or KNIME. They end up holding a hammer with no nail in sight. A real analyst starts the other way around: with a <b>question</b>, a <b>decision</b>, and a <b>person</b> who will act on the answer.</p>
+    <p>This stage rewires that instinct. By the end you will reach for a question before you reach for a dataset — and know the difference between describing the past, explaining it, predicting the future, and prescribing an action.</p>
+  </section>
+
+  <!-- CORE CONCEPTS -->
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>The four levels of analysis</h4>
+    <div class="concept-grid">
+      <div class="concept">
+        <h5>Descriptive — <i>what happened?</i></h5>
+        <p>Sums, counts, averages, dashboards. Reports last month's revenue. The floor of analytics, not the ceiling.</p>
+      </div>
+      <div class="concept">
+        <h5>Diagnostic — <i>why did it happen?</i></h5>
+        <p>Slice the descriptive story by segments until the cause appears. Drill-downs and <span data-tip="Where an effect looks one way in aggregate and the opposite within subgroups. Always segment.">Simpson's-paradox</span> hunting.</p>
+      </div>
+      <div class="concept">
+        <h5>Predictive — <i>what will happen?</i></h5>
+        <p>A model that extrapolates patterns. Forecasts, churn scores, propensity. This is where ML starts.</p>
+      </div>
+      <div class="concept">
+        <h5>Prescriptive — <i>what should we do?</i></h5>
+        <p>Optimisation under constraints. Recommends an action. The rarest and most valuable kind.</p>
+      </div>
+    </div>
+
+    <h4>The four data types</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Nominal</h5><p>Unordered labels — colour, country, gender. You can count, you cannot rank.</p></div>
+      <div class="concept"><h5>Ordinal</h5><p>Ranked labels — t-shirt size, NPS rating. Order matters, gaps don't.</p></div>
+      <div class="concept"><h5>Interval</h5><p>Numeric with no true zero — temperature in Celsius, calendar year. Differences are meaningful, ratios are not.</p></div>
+      <div class="concept"><h5>Ratio</h5><p>Numeric with true zero — price, distance, age. All maths is legal.</p></div>
+    </div>
+
+    <h4>The CRISP-DM cycle</h4>
+    <p>The six phases every project moves through:
+      <b data-tip="What does the business actually need?">Business Understanding</b> →
+      <b data-tip="What data do we have? What's its quality?">Data Understanding</b> →
+      <b data-tip="Clean, transform, engineer features.">Data Preparation</b> →
+      <b data-tip="Choose, train, tune the model.">Modelling</b> →
+      <b data-tip="Did we answer the question? Is it good enough?">Evaluation</b> →
+      <b data-tip="Ship the insight or model into the business.">Deployment</b>. Then back to Business Understanding with the next question.</p>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="workflow">
+    <h3>Your first KNIME workflow</h3>
+    <div class="sub">~ three nodes, one minute ~</div>
+    <svg class="wf-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/>
+        </marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 100 L 270 100" marker-end="url(#ar)"/>
+        <path d="M 410 100 L 530 100" marker-end="url(#ar)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads a .csv from disk. The starting point of nearly every workflow.">
+        <rect x="30" y="65" width="120" height="70" rx="12" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="92" text-anchor="middle" font-family="Quicksand" font-size="13" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="112" text-anchor="middle" font-family="Quicksand" font-size="11" fill="#6f2c54">file → table</text>
+      </g>
+      <g class="wf-node" data-tip="Computes per-column summary statistics: mean, median, std, min, max, missing count.">
+        <rect x="280" y="65" width="130" height="70" rx="12" fill="#c8e7d4" stroke="#6bbd8a" stroke-width="2"/>
+        <text x="345" y="92" text-anchor="middle" font-family="Quicksand" font-size="13" font-weight="700" fill="#1f6a3a">Statistics</text>
+        <text x="345" y="112" text-anchor="middle" font-family="Quicksand" font-size="11" fill="#6f2c54">summary per column</text>
+      </g>
+      <g class="wf-node" data-tip="Renders the table in an interactive grid. Right-click → Open View.">
+        <rect x="540" y="65" width="130" height="70" rx="12" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="605" y="92" text-anchor="middle" font-family="Quicksand" font-size="13" font-weight="700" fill="#0b6c9d">Table View</text>
+        <text x="605" y="112" text-anchor="middle" font-family="Quicksand" font-size="11" fill="#6f2c54">eyeball the data</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#c8e7d4;border:1px solid #6bbd8a"></i> Statistics</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <!-- KAGGLE BRIEF -->
+  <section class="brief">
+    <h3>Kaggle project · Titanic — the 5-question challenge</h3>
+    <div class="sub">~ don't model. just look. ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>891 Titanic passengers — name, age, sex, ticket class, fare, port, survival outcome. Download from <a href="https://www.kaggle.com/c/titanic" target="_blank" rel="noopener">kaggle.com/c/titanic</a>.</p>
+        <h4>The decision</h4>
+        <p>Pretend you're a screenwriter pitching a Titanic series. Which passenger stories deserve an episode? Your analysis must justify each pick.</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Open <b>train.csv</b> in KNIME with <code>CSV Reader</code>.</li>
+          <li>Run <code>Statistics</code> — what's missing? What's the survival rate?</li>
+          <li>Write <b>five</b> answerable questions, each tied to a column.</li>
+          <li>Classify each column as nominal / ordinal / interval / ratio.</li>
+          <li>Spot at least one column that needs cleaning before any analysis.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> A single page of notes: 5 questions, a column-type table, and one cleaning issue you spotted. No charts yet — that's stage 5.
+    </div>
+  </section>
+
+  <!-- SELF-CHECK -->
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s1-a"><label>I can name the four levels of analysis and give one example each.</label></li>
+      <li><input type="checkbox" data-cid="s1-b"><label>I can classify any column as nominal / ordinal / interval / ratio.</label></li>
+      <li><input type="checkbox" data-cid="s1-c"><label>I can list the six phases of CRISP-DM in order.</label></li>
+      <li><input type="checkbox" data-cid="s1-d"><label>I have installed KNIME Analytics Platform and opened the Workflow Editor.</label></li>
+      <li><input type="checkbox" data-cid="s1-e"><label>I can drag a <code>CSV Reader</code> onto the canvas and configure it.</label></li>
+      <li><input type="checkbox" data-cid="s1-f"><label>I can connect two nodes with a flow arrow and execute them.</label></li>
+      <li><input type="checkbox" data-cid="s1-g"><label>I have written five answerable questions about the Titanic dataset.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <!-- PITFALLS -->
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ avoid these and you're ahead of 80% of beginners ~</div>
+    <ul>
+      <li><b>Starting from data, not question.</b> "I have this dataset, what can I do with it?" is the wrong way around. Start with a person and a decision.</li>
+      <li><b>Treating ordinal as interval.</b> NPS scores aren't temperatures — the gap from 8 to 9 isn't the same as from 4 to 5.</li>
+      <li><b>Confusing descriptive with diagnostic.</b> Knowing revenue dropped is not the same as knowing <i>why</i>.</li>
+      <li><b>Skipping CRISP-DM phases.</b> Jumping from data to model and back to data is a guarantee of weeks of rework.</li>
+      <li><b>Believing tools matter most.</b> The tool is the easy part. Framing the problem is the job.</li>
+    </ul>
+  </section>
+
+  <!-- PREV / NEXT -->
+  <nav class="prevnext">
+    <a href="../index.html">
+      <span class="label">← back to</span>
+      <span class="ttl">The Big Picture</span>
+    </a>
+    <a href="02-collection.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Data Collection &amp; Sourcing</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   class="current" data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

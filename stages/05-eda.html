@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage 5 · Exploratory Data Analysis — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="row">
+    <a class="brand" href="../index.html">← Data Analyst <small>~ stage 5 of 10 ~</small></a>
+    <div class="progress"><i data-topnav-fill style="width:0%"></i></div>
+    <span class="progress-text" data-topnav-text>0 / 10 stages · 0%</span>
+    <div class="nav-links"><a href="../index.html">map</a></div>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+
+  <header class="stage-hero">
+    <div class="badge">~ stage 5 · ask the data questions ~</div>
+    <h1>Exploratory Data <em>Analysis</em></h1>
+    <p class="lead">EDA is the conversation between you and your dataset. Slice, dice, group, plot — until the data tells you something interesting. The best EDA finds the question before the model does.</p>
+    <div class="master">
+      <b>You will master</b>
+      <ul>
+        <li><span data-tip="One column at a time (univariate), two (bivariate), three or more (multivariate).">univariate, bivariate, multivariate views</span></li>
+        <li>group-by thinking — segment, segment, segment</li>
+        <li>profiling shapes &amp; gaps to find anomalies the cleaning stage missed</li>
+        <li>spotting <span data-tip="A trend that reverses when you segment. e.g. Berkeley admissions: women admitted more often per dept, but less overall.">Simpson's paradox</span> and the <span data-tip="Ignoring base rates leads to wrong conclusions. e.g. a 95%-accurate test for a 1-in-1000 disease still mostly produces false positives.">base rate fallacy</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="long">
+    <h3>Why this stage matters</h3>
+    <p>Skip EDA and you're modelling blind. The features your downstream model needs, the segments your stakeholder cares about, the data-quality bombs hiding in plain sight — all of them surface here. A skilled analyst spends more time in EDA than in modelling, and it shows.</p>
+    <p>EDA is also where you teach yourself the domain. Every plot is a small lesson in how the world actually behaves.</p>
+  </section>
+
+  <section class="long">
+    <h3>Core concepts</h3>
+    <h4>The three dimensionalities</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Univariate</h5><p>One column at a time. Histograms, box plots, value counts. Goal: understand the shape of each variable in isolation.</p></div>
+      <div class="concept"><h5>Bivariate</h5><p>Two columns together. Scatter for numeric×numeric. Box-plot-by-group for numeric×categorical. Crosstab for categorical×categorical.</p></div>
+      <div class="concept"><h5>Multivariate</h5><p>Three or more. Faceted small multiples, correlation heatmaps, parallel coordinates. Where Simpson's paradox finally reveals itself.</p></div>
+      <div class="concept"><h5>Temporal</h5><p>Time is special. Always look at the trend before the aggregate. A flat average can hide a violent crossover.</p></div>
+    </div>
+
+    <h4>Cognitive traps EDA exists to catch</h4>
+    <div class="concept-grid">
+      <div class="concept"><h5>Simpson's paradox</h5><p>Aggregate flips when you segment. Always look at your KPI <i>within</i> the segments your stakeholder will use.</p></div>
+      <div class="concept"><h5>Base rate fallacy</h5><p>"50% of churners use feature X" sounds damning — until you learn 50% of <i>everyone</i> uses X.</p></div>
+      <div class="concept"><h5>Survivorship bias</h5><p>Your dataset of "successful campaigns" omits the failures. Beware of conclusions about success.</p></div>
+      <div class="concept"><h5>Ecological fallacy</h5><p>Group-level findings don't transfer to individuals. "Cities with more libraries have higher literacy" ≠ "going to a library makes you literate."</p></div>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h3>KNIME workflow · the EDA fan</h3>
+    <div class="sub">~ one source, five lenses ~</div>
+    <svg class="wf-svg" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8a86f"/></marker>
+      </defs>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 150 180 Q 220  40  260  40" marker-end="url(#ar5)"/>
+        <path d="M 150 180 Q 220 110  260 110" marker-end="url(#ar5)"/>
+        <path d="M 150 180 L 260 180" marker-end="url(#ar5)"/>
+        <path d="M 150 180 Q 220 250  260 250" marker-end="url(#ar5)"/>
+        <path d="M 150 180 Q 220 320  260 320" marker-end="url(#ar5)"/>
+      </g>
+      <g class="wf-node" data-tip="Reads the cleaned, validated dataset from disk.">
+        <rect x="30" y="150" width="120" height="60" rx="10" fill="#fff3da" stroke="#fdb913" stroke-width="2"/>
+        <text x="90" y="175" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#a8740d">CSV Reader</text>
+        <text x="90" y="193" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">clean input</text>
+      </g>
+      <g class="wf-node" data-tip="Interactive auto-EDA: every column gets its own mini-chart.">
+        <rect x="270" y="10" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="340" y="35" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Data Explorer</text>
+        <text x="340" y="53" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">profile everything</text>
+      </g>
+      <g class="wf-node" data-tip="Distribution of one numeric column with adjustable bins.">
+        <rect x="270" y="80" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="340" y="105" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Histogram</text>
+        <text x="340" y="123" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">univariate shape</text>
+      </g>
+      <g class="wf-node" data-tip="Five-number summary chart — min/Q1/median/Q3/max + outliers.">
+        <rect x="270" y="150" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="340" y="175" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Box Plot</text>
+        <text x="340" y="193" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">by group</text>
+      </g>
+      <g class="wf-node" data-tip="X vs Y dot chart. Adjust colour, size, shape by other columns.">
+        <rect x="270" y="220" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="340" y="245" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Scatter Plot</text>
+        <text x="340" y="263" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">bivariate numeric</text>
+      </g>
+      <g class="wf-node" data-tip="Aggregate counts/means/sums grouped by one or more categorical columns.">
+        <rect x="270" y="290" width="140" height="60" rx="10" fill="#fde6ee" stroke="#f49ec2" stroke-width="2"/>
+        <text x="340" y="315" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#c23a7b">GroupBy</text>
+        <text x="340" y="333" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">segment everything</text>
+      </g>
+      <g stroke="#c8a86f" stroke-width="2" fill="none">
+        <path d="M 410 320 L 530 320" marker-end="url(#ar5)"/>
+      </g>
+      <g class="wf-node" data-tip="Categorical comparison bar chart of the aggregated table.">
+        <rect x="540" y="290" width="140" height="60" rx="10" fill="#cfe6f3" stroke="#6ba7c8" stroke-width="2"/>
+        <text x="610" y="315" text-anchor="middle" font-family="Quicksand" font-size="12" font-weight="700" fill="#0b6c9d">Bar Chart</text>
+        <text x="610" y="333" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#6f2c54">segment view</text>
+      </g>
+    </svg>
+    <div class="wf-legend">
+      <span><i style="background:#fff3da;border:1px solid #fdb913"></i> I/O</span>
+      <span><i style="background:#fde6ee;border:1px solid #f49ec2"></i> Manipulation</span>
+      <span><i style="background:#cfe6f3;border:1px solid #6ba7c8"></i> Visualization</span>
+    </div>
+  </section>
+
+  <section class="brief">
+    <h3>Kaggle project · Spotify Tracks — what makes a song danceable?</h3>
+    <div class="sub">~ the dataset that begs to be plotted ~</div>
+    <div class="grid">
+      <div>
+        <h4>The dataset</h4>
+        <p>~114k Spotify tracks with engineered audio features: danceability, energy, valence, tempo, loudness, speechiness, acousticness, instrumentalness, plus genre. <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset" target="_blank" rel="noopener">Get it on Kaggle</a>.</p>
+        <h4>The decision</h4>
+        <p>A playlist curator wants three new playlists: <i>"focus,"</i> <i>"workout,"</i> <i>"chill brunch."</i> Which audio features should each playlist optimise for, by genre?</p>
+      </div>
+      <div>
+        <h4>What you'll do</h4>
+        <ul>
+          <li>Run <code>Data Explorer</code> — note the shape of every numeric column.</li>
+          <li>Plot a histogram of <code>danceability</code> per genre. Where do the modes sit?</li>
+          <li>Box-plot <code>tempo</code> by genre. Spot the outlier genres.</li>
+          <li>Compute a correlation heatmap across all audio features. Which pair surprises you?</li>
+          <li>GroupBy genre → mean of each feature → bar chart of the top 5.</li>
+          <li>Check for Simpson's paradox: does the genre-level story flip at sub-genre level?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliv">
+      <b>Deliverable.</b> Three short notes, one per playlist, each naming the 2–3 audio features it should optimise and citing the chart that justifies it.
+    </div>
+  </section>
+
+  <section class="checklist">
+    <h3>Self-check</h3>
+    <div class="sub">~ tick what you've mastered ~</div>
+    <ul>
+      <li><input type="checkbox" data-cid="s5-a"><label>I can profile a whole dataset in one click with <code>Data Explorer</code>.</label></li>
+      <li><input type="checkbox" data-cid="s5-b"><label>I can choose a univariate plot based on column type.</label></li>
+      <li><input type="checkbox" data-cid="s5-c"><label>I can box-plot a numeric variable grouped by a category.</label></li>
+      <li><input type="checkbox" data-cid="s5-d"><label>I can read a correlation heatmap without confusing it with causation.</label></li>
+      <li><input type="checkbox" data-cid="s5-e"><label>I can spot Simpson's paradox in an aggregate vs segmented view.</label></li>
+      <li><input type="checkbox" data-cid="s5-f"><label>I have written three audio-feature recommendations for the Spotify task.</label></li>
+      <li><input type="checkbox" data-cid="s5-g"><label>I always look at distributions <i>before</i> means.</label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar"><i></i></div>
+      <span class="txt">0 / 7 mastered · 0%</span>
+    </div>
+  </section>
+
+  <section class="pitfalls">
+    <h3>Common pitfalls</h3>
+    <div class="sub">~ the EDA hall of shame ~</div>
+    <ul>
+      <li><b>Looking only at means.</b> Two datasets with identical means can have wildly different distributions. Always plot the shape.</li>
+      <li><b>Jumping to model before EDA.</b> Random Forest will happily run on garbage. Your EDA is the last filter that catches it.</li>
+      <li><b>Never segmenting.</b> An overall metric that flatlines often hides two segments moving in opposite directions.</li>
+      <li><b>Confusing correlation with causation.</b> Even an r of 0.99 is a description, not an explanation.</li>
+      <li><b>Ignoring time.</b> Always plot the time axis first. Even when "time" is not a column in your stakeholder's question.</li>
+      <li><b>Cherry-picking the chart.</b> Show the boring chart first. The interesting one only matters in context.</li>
+    </ul>
+  </section>
+
+  <nav class="prevnext">
+    <a href="04-statistics.html">
+      <span class="label">← previous stage</span>
+      <span class="ttl">Statistics &amp; Probability</span>
+    </a>
+    <a href="06-visualization.html" class="next">
+      <span class="label">next stage →</span>
+      <span class="ttl">Visualization &amp; Storytelling</span>
+    </a>
+  </nav>
+
+</div>
+
+<nav class="dock" aria-label="Quick stage navigation">
+  <a href="01-foundations.html"   data-dock-stage="1"  data-tip="Stage 1 · Foundations">1</a>
+  <a href="02-collection.html"    data-dock-stage="2"  data-tip="Stage 2 · Data Collection">2</a>
+  <a href="03-cleaning.html"      data-dock-stage="3"  data-tip="Stage 3 · Data Cleaning">3</a>
+  <a href="04-statistics.html"    data-dock-stage="4"  data-tip="Stage 4 · Statistics">4</a>
+  <a href="05-eda.html"           class="current" data-dock-stage="5"  data-tip="Stage 5 · EDA">5</a>
+  <a href="06-visualization.html" data-dock-stage="6"  data-tip="Stage 6 · Visualization">6</a>
+  <a href="07-sql.html"           data-dock-stage="7"  data-tip="Stage 7 · SQL">7</a>
+  <a href="08-modelling.html"     data-dock-stage="8"  data-tip="Stage 8 · Modelling">8</a>
+  <a href="09-communication.html" data-dock-stage="9"  data-tip="Stage 9 · Communication">9</a>
+  <a href="10-domain.html"        data-dock-stage="10" data-tip="Stage 10 · Domain">10</a>
+</nav>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
