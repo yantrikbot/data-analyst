@@ -57,11 +57,14 @@
     tipTarget = null;
   }
 
-  document.addEventListener('mouseover', e => {
+  // pointer events with type filter so touch doesn't fire phantom hover-then-hide
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const el = e.target.closest('[data-tip]');
     if (el && el !== tipTarget) showTip(el);
   });
-  document.addEventListener('mouseout', e => {
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const el = e.target.closest('[data-tip]');
     if (el && !el.contains(e.relatedTarget)) hideTip();
   });

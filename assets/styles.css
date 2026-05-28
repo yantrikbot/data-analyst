@@ -34,10 +34,12 @@ body {
     radial-gradient(900px 700px at -10% 20%, #f0e2ff 0%, transparent 55%),
     radial-gradient(700px 600px at 50% 110%, #ffe9d4 0%, transparent 60%),
     linear-gradient(180deg, var(--cream) 0%, #fff3ea 50%, #fff7f1 100%);
-  background-attachment: fixed;
+  /* background-attachment: fixed was killing scroll perf on phones */
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(232,90,155,0.15);
 }
+html { overflow-x: clip; }
 
 a { color: var(--deep); text-decoration: none; }
 a:hover { color: var(--hot); }
@@ -735,3 +737,115 @@ code, .code {
 .row { display: flex; gap: 12px; align-items: center; }
 .spacer { flex: 1; }
 .hidden { display: none !important; }
+
+/* ── mobile polish & perf ──────────────────────
+   - lighter blurs, scroll-friendly bg
+   - topnav wraps gracefully
+   - dock scrolls horizontally if it must
+   - tighter padding everywhere on small screens
+   ─────────────────────────────────────────── */
+.topnav, .dock {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 28px 16px 96px; }
+
+  .topnav .row {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 14px;
+  }
+  .topnav .brand { font-size: 17px; }
+  .topnav .brand small { font-size: 13px; display: none; }
+  .topnav .progress-text { display: none; }
+  .topnav .nav-links { gap: 4px; flex-wrap: wrap; margin-left: auto; }
+  .topnav .nav-links a { padding: 5px 9px; font-size: 12px; }
+
+  .hero { padding: 12px 0 4px; }
+  .title { font-size: 38px; line-height: 1.08; }
+  .tagline { font-size: 15px; }
+  .pills { gap: 6px; }
+  .pill { padding: 6px 10px; font-size: 12px; }
+
+  .section-head { margin: 48px 0 16px; gap: 8px; }
+  .section-head .num { font-size: 28px; }
+  .section-head h2 { font-size: 26px; }
+
+  .flow { padding: 18px 14px; gap: 8px; }
+  .flow::before { left: 16px; font-size: 16px; padding: 2px 12px; }
+
+  .stage { margin: 18px 0; }
+  .stage .node .ring { width: 52px; height: 52px; font-size: 18px; }
+  .stage .card { padding: 18px 16px; border-radius: 18px; }
+  .stage h3 { font-size: 22px; }
+  .stage .kicker { font-size: 16px; }
+  .stage .grid2 { gap: 10px; }
+  .box { padding: 10px 12px; font-size: 12.5px; }
+  .stage .actions .btn { padding: 8px 12px; font-size: 12px; }
+
+  .cycle-wrap { padding: 20px; gap: 18px; }
+  .cycle-text ol { columns: 1; }
+  .cycle-text h3 { font-size: 22px; }
+
+  .panel { padding: 18px 16px; }
+  .panel h3 { font-size: 22px; }
+  .nodelist { grid-template-columns: 1fr; gap: 4px; }
+
+  .framework { padding: 26px 20px; }
+  .framework h3 { font-size: 26px; }
+  .framework .lead { font-size: 20px; margin-bottom: 12px; }
+
+  .long, .workflow, .brief, .checklist, .pitfalls {
+    padding: 20px 18px; border-radius: 18px;
+  }
+  .workflow { padding: 18px 10px; }
+  .stage-hero { padding: 24px 0 6px; }
+  .stage-hero h1 { font-size: 34px; }
+  .stage-hero .lead { font-size: 15px; }
+  .concept-grid { gap: 10px; }
+  .concept { padding: 12px 14px; }
+
+  .brief .grid { gap: 12px; }
+  .prevnext { gap: 10px; }
+  .prevnext a { padding: 14px 16px; }
+
+  .dock {
+    bottom: 10px;
+    padding: 4px 6px;
+    gap: 2px;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock a { width: 28px; height: 28px; font-size: 12px; flex: 0 0 auto; }
+
+  .mantra { margin-top: 48px; padding: 20px 12px; }
+  .mantra .quote { font-size: 22px; }
+}
+
+@media (max-width: 420px) {
+  .title { font-size: 32px; }
+  .stage-hero h1 { font-size: 28px; }
+  .section-head h2 { font-size: 22px; }
+  .framework .grid5 { grid-template-columns: 1fr 1fr; }
+  .dock a { width: 26px; height: 26px; font-size: 11px; }
+}
+
+/* touch-device tweaks */
+@media (hover: none) and (pointer: coarse) {
+  .stage .card:hover,
+  .panel:hover,
+  .kpack a:hover,
+  .prevnext a:hover,
+  .flow .step:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+  /* slightly bigger tap targets for tooltipped inline terms */
+  [data-tip] { padding: 1px 2px; border-radius: 4px; }
+  .tip { font-size: 13.5px; max-width: 86vw; }
+}
